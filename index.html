@@ -75,6 +75,22 @@
         .animate-marquee:hover {
             animation-play-state: paused;
         }
+
+        /* Custom Scrollbar for Modal */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.5);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.8);
+        }
     </style>
 </head>
 <body class="text-slate-300 min-h-screen py-8 md:py-12 px-4 flex items-center justify-center antialiased relative overflow-x-hidden">
@@ -241,6 +257,35 @@
                     </div>
                     <i class="fas fa-arrow-right-long ml-auto text-xs text-slate-700 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all"></i>
                 </a>
+
+                <!-- Link Dokumen Soal Kurikulum -->
+                <a href="https://guruinovatif-my.sharepoint.com/:f:/p/mohammadtrihatmodjo/IgBYwS2WgaSYSLG03MPfijmRAUmPJh6Pcmp2KmFVvcC2A_U?e=z6OPla" target="_blank" rel="noopener noreferrer" class="menu-item-center flex items-center p-3.5 bg-slate-900/50 border border-slate-800/80 rounded-xl group">
+                    <div class="w-9 h-9 bg-orange-950/60 text-orange-400 border border-orange-900/40 rounded-lg flex items-center justify-center text-sm shrink-0 shadow-inner group-hover:scale-105 transition-transform">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+                    <div class="ml-3.5 text-left">
+                        <h3 class="text-xs font-extrabold text-white tracking-wide uppercase group-hover:text-orange-400 transition-colors">Dokumen Soal Kurikulum</h3>
+                        <p class="text-[10px] text-slate-400 font-medium mt-0.5 group-hover:text-slate-300 transition-colors">Kumpulan bank soal dan evaluasi</p>
+                    </div>
+                    <i class="fas fa-arrow-right-long ml-auto text-xs text-slate-700 group-hover:text-orange-400 group-hover:translate-x-1 transition-all"></i>
+                </a>
+
+                <!-- Link Tim Kurikulum (Highlighted) -->
+                <button onclick="openTimKurikulum()" class="menu-item-center flex items-center w-full p-3.5 bg-slate-900/50 border border-indigo-500/50 shadow-[0_0_15px_rgba(99,102,241,0.3)] rounded-xl group relative overflow-hidden cursor-pointer">
+                    <div class="absolute inset-0 bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-indigo-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="absolute -right-2 -top-2 w-10 h-10 bg-indigo-500/20 rounded-full blur-xl animate-pulse"></div>
+                    <div class="w-9 h-9 bg-indigo-950/80 text-indigo-400 border border-indigo-500/50 rounded-lg flex items-center justify-center text-sm shrink-0 shadow-inner group-hover:scale-105 transition-transform">
+                        <i class="fas fa-users-viewfinder"></i>
+                    </div>
+                    <div class="ml-3.5 text-left relative z-10">
+                        <h3 class="text-xs font-extrabold text-white tracking-wide uppercase group-hover:text-indigo-300 transition-colors flex items-center gap-2">
+                            Tim Kurikulum
+                            <span class="bg-indigo-500 text-white text-[8px] px-1.5 py-0.5 rounded-sm animate-pulse">HOT</span>
+                        </h3>
+                        <p class="text-[10px] text-indigo-300/80 font-medium mt-0.5 group-hover:text-indigo-200 transition-colors">Struktur & Profil Tim</p>
+                    </div>
+                    <i class="fas fa-arrow-right-long ml-auto text-xs text-indigo-500/70 group-hover:text-indigo-300 group-hover:translate-x-1 transition-all relative z-10"></i>
+                </button>
             </div>
         </section>
 
@@ -275,5 +320,126 @@
 
     </div>
 
+    <!-- MODAL TIM KURIKULUM -->
+    <div id="modalTimKurikulum" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 px-4">
+        <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm" onclick="closeTimKurikulum()"></div>
+        <div class="relative bg-slate-900 border border-slate-800 p-8 rounded-2xl shadow-2xl max-w-5xl w-full transform scale-95 transition-transform duration-300 overflow-hidden" id="modalContent">
+            <!-- Glow background -->
+            <div class="absolute -top-20 -left-20 w-40 h-40 bg-indigo-600/30 blur-[50px] rounded-full pointer-events-none"></div>
+            <div class="absolute -bottom-20 -right-20 w-40 h-40 bg-purple-600/30 blur-[50px] rounded-full pointer-events-none"></div>
+            
+            <button onclick="closeTimKurikulum()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors cursor-pointer">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            
+            <div class="text-center mb-6 relative z-10">
+                <h2 class="font-display text-2xl font-extrabold text-white uppercase tracking-wider">Struktur Tim Kurikulum</h2>
+                <div class="w-16 h-1 bg-indigo-500 mx-auto mt-2 rounded-full"></div>
+            </div>
+
+            <!-- Diagram Struktur -->
+            <div class="space-y-6 relative z-10 max-h-[75vh] overflow-y-auto px-4 pb-4 custom-scrollbar">
+                <!-- Kepala Sekolah -->
+                <div class="flex flex-col items-center bg-slate-800/60 border border-slate-700 p-5 rounded-2xl text-center mx-auto w-64 shadow-xl">
+                    <img src="./foto_eko.jpeg" alt="Eko Budiyanto" class="w-28 h-28 rounded-full object-cover border-4 border-indigo-500 mb-3 shadow-lg" onerror="this.src='https://ui-avatars.com/api/?name=Eko+Budiyanto&background=random'">
+                    <p class="text-xs text-slate-400 font-bold uppercase tracking-widest mb-1">Kepala Sekolah</p>
+                    <p class="text-lg font-extrabold text-white">Eko Budiyanto, M.Pd</p>
+                </div>
+                
+                <div class="flex justify-center"><div class="w-[2px] h-6 bg-slate-700"></div></div>
+
+                <!-- Waka Kurikulum -->
+                <div class="flex flex-col items-center bg-indigo-950/40 border border-indigo-900/50 p-5 rounded-2xl text-center mx-auto w-64 shadow-[0_0_20px_rgba(99,102,241,0.15)]">
+                    <img src="./foto_hening.jpg" alt="Hening Pradiarti" class="w-28 h-28 rounded-full object-cover border-4 border-indigo-400 mb-3 shadow-lg" onerror="this.src='https://ui-avatars.com/api/?name=Hening+Pradiarti&background=random'">
+                    <p class="text-xs text-indigo-400 font-bold uppercase tracking-widest mb-1">Waka Kurikulum</p>
+                    <p class="text-lg font-extrabold text-white">Hening Pradiarti, S.Pd</p>
+                </div>
+
+                <div class="flex justify-center"><div class="w-[2px] h-6 bg-slate-700"></div></div>
+
+                <!-- Anggota -->
+                <div class="bg-slate-800/40 border border-slate-700/50 p-6 rounded-2xl">
+                    <p class="text-xs text-slate-400 font-bold uppercase tracking-widest mb-6 text-center">Anggota Tim Kurikulum</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 text-center">
+                        <div class="flex flex-col items-center">
+                            <img src="./foto_tety.jpg" alt="Tetyningrum" class="w-24 h-24 rounded-full object-cover border-4 border-slate-600 mb-2 shadow-md hover:border-indigo-400 transition-colors" onerror="this.src='https://ui-avatars.com/api/?name=Tetyningrum&background=random'">
+                            <span class="text-xs sm:text-sm font-semibold text-slate-200">Tetyningrum, S.Pd</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <img src="./foto_trihatmodjo.png" alt="Mohammad Trihatmodjo" class="w-24 h-24 rounded-full object-cover border-4 border-slate-600 mb-2 shadow-md hover:border-indigo-400 transition-colors" onerror="this.src='https://ui-avatars.com/api/?name=Mohammad+Trihatmodjo&background=random'">
+                            <span class="text-xs sm:text-sm font-semibold text-slate-200 leading-tight">Moh. Trihatmodjo, S.Pd</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <img src="./foto_sri_anisah.jpg" alt="Sri Anisah" class="w-24 h-24 rounded-full object-cover border-4 border-slate-600 mb-2 shadow-md hover:border-indigo-400 transition-colors" onerror="this.src='https://ui-avatars.com/api/?name=Sri+Anisah&background=random'">
+                            <span class="text-xs sm:text-sm font-semibold text-slate-200">Sri Anisah, S.Pd</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <img src="./foto_yeni.jpg" alt="Yeni Mardiasari" class="w-24 h-24 rounded-full object-cover border-4 border-slate-600 mb-2 shadow-md hover:border-indigo-400 transition-colors" onerror="this.src='https://ui-avatars.com/api/?name=Yeni+Mardiasari&background=random'">
+                            <span class="text-xs sm:text-sm font-semibold text-slate-200 leading-tight">Yeni Mardiasari, S.Pd</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <img src="./foto_amin.jpg" alt="Amin Mustofa" class="w-24 h-24 rounded-full object-cover border-4 border-slate-600 mb-2 shadow-md hover:border-indigo-400 transition-colors" onerror="this.src='https://ui-avatars.com/api/?name=Amin+Mustofa&background=random'">
+                            <span class="text-xs sm:text-sm font-semibold text-slate-200">Amin Mustofa, S.Pd</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <img src="./foto_norma.jpg" alt="Normasari" class="w-24 h-24 rounded-full object-cover border-4 border-slate-600 mb-2 shadow-md hover:border-indigo-400 transition-colors" onerror="this.src='https://ui-avatars.com/api/?name=Normasari&background=random'">
+                            <span class="text-xs sm:text-sm font-semibold text-slate-200">Normasari, S.Psi</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <img src="./foto_anita.jpg" alt="Anita Eka Handayani" class="w-24 h-24 rounded-full object-cover border-4 border-slate-600 mb-2 shadow-md hover:border-indigo-400 transition-colors" onerror="this.src='https://ui-avatars.com/api/?name=Anita+Eka&background=random'">
+                            <span class="text-xs sm:text-sm font-semibold text-slate-200 leading-tight">Anita Eka H, S.Pd</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Motivasi Dinamis -->
+            <div class="mt-6 p-4 bg-gradient-to-r from-blue-900/30 to-purple-900/30 border border-blue-800/40 rounded-xl relative z-10 text-center">
+                <i class="fas fa-quote-left text-blue-400/50 text-xl absolute top-2 left-3"></i>
+                <p id="motivationalQuote" class="text-sm font-medium text-slate-200 italic px-6 relative z-10">...</p>
+                <i class="fas fa-quote-right text-blue-400/50 text-xl absolute bottom-2 right-3"></i>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const quotes = [
+            "Pendidikan adalah senjata paling ampuh yang dapat kamu gunakan untuk mengubah dunia.",
+            "Keberhasilan bukanlah milik mereka yang pintar, tapi milik mereka yang senantiasa berusaha.",
+            "Kurikulum yang baik lahir dari kolaborasi, dedikasi, dan cinta pada pendidikan.",
+            "Jangan pernah berhenti belajar, karena kehidupan tak pernah berhenti memberi pelajaran.",
+            "Tim yang solid akan menghasilkan karya yang luar biasa.",
+            "Masa depan pendidikan kita ada di tangan kita hari ini.",
+            "Setiap anak adalah bintang, tugas kita adalah membantu mereka bersinar.",
+            "Kerja keras dan inovasi adalah kunci kurikulum yang adaptif.",
+            "Mengajar adalah menyentuh kehidupan seseorang selamanya.",
+            "Langkah kecil bersama-sama akan mencapai tujuan besar."
+        ];
+
+        function openTimKurikulum() {
+            const modal = document.getElementById('modalTimKurikulum');
+            const modalContent = document.getElementById('modalContent');
+            const quoteEl = document.getElementById('motivationalQuote');
+            
+            // Set random quote
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            quoteEl.innerText = `"${randomQuote}"`;
+
+            // Show modal
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-95');
+            modalContent.classList.add('scale-100');
+        }
+
+        function closeTimKurikulum() {
+            const modal = document.getElementById('modalTimKurikulum');
+            const modalContent = document.getElementById('modalContent');
+            
+            // Hide modal
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+        }
+    </script>
 </body>
 </html>
