@@ -1,169 +1,326 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Sistem Kurikulum SLBN 2 Pemalang</title>
+    
     <!-- Tailwind CSS v4 CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     
-    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Fredoka (Ramah & Ceria), Plus Jakarta Sans (Profesional), JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
     <style>
+        :root {
+            --font-display: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
         body { 
-            font-family: 'Plus Jakarta Sans', sans-serif; 
-            background: linear-gradient(160deg, #ffffff 0%, #f0f7ff 35%, #e0f2fe 70%, #dbeafe 100%);
-            color: #0f172a;
+            font-family: var(--font-body); 
+            background: linear-gradient(165deg, #f0f9ff 0%, #ffffff 42%, #fefce8 78%, #ecfeff 100%);
+            color: #1e293b;
             min-height: 100vh;
             -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
         }
 
-        .font-brand {
-            font-family: 'Space Grotesk', sans-serif;
+        .font-display { font-family: var(--font-display); }
+        .font-mono-code { font-family: var(--font-mono); }
+
+        /* Playful Pastel Floating Blobs */
+        .pastel-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
         }
 
-        /* Glassmorphism Card Style - Gradasi Putih & Biru Lembut */
-        .pro-card {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(191, 219, 254, 0.9);
-            box-shadow: 0 4px 15px -3px rgba(37, 99, 235, 0.06), 0 2px 6px -2px rgba(0, 0, 0, 0.03);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        .pastel-blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.45;
+            border-radius: 50%;
+            animation: floatBlob 18s infinite ease-in-out alternate;
+        }
+
+        .blob-sky {
+            width: 460px;
+            height: 460px;
+            background: radial-gradient(circle, #bae6fd 0%, #7dd3fc 70%);
+            top: -120px;
+            left: -100px;
+            animation-duration: 16s;
+        }
+
+        .blob-sunny {
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, #fef08a 0%, #fde047 70%);
+            top: 15%;
+            right: -120px;
+            opacity: 0.38;
+            animation-duration: 21s;
+            animation-delay: -4s;
+        }
+
+        .blob-mint {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #a7f3d0 0%, #6ee7b7 70%);
+            bottom: 5%;
+            left: 8%;
+            opacity: 0.35;
+            animation-duration: 24s;
+            animation-delay: -8s;
+        }
+
+        .blob-coral {
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, #fed7aa 0%, #fda4af 70%);
+            bottom: 20%;
+            right: 12%;
+            opacity: 0.3;
+            animation-duration: 19s;
+            animation-delay: -6s;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(30px, 25px) scale(1.06); }
+            100% { transform: translate(-25px, 40px) scale(0.95); }
+        }
+
+        /* Soft Dot Grid Pattern */
+        .dot-pattern {
+            background-image: radial-gradient(rgba(14, 165, 233, 0.14) 1.25px, transparent 1.25px);
+            background-size: 26px 26px;
+        }
+
+        /* Cheerful Professional Glass Card */
+        .joy-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(226, 232, 240, 0.95);
+            box-shadow: 0 8px 24px -6px rgba(14, 165, 233, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            border-radius: 1.5rem;
+            overflow: hidden;
+        }
+
+        .joy-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(56, 189, 248, 0.08), transparent 45%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
         }
 
         @media (hover: hover) {
-            .pro-card:hover {
-                transform: translateY(-3px);
+            .joy-card:hover {
+                transform: translateY(-6px);
                 background: #ffffff;
-                border-color: #3b82f6;
-                box-shadow: 0 14px 28px -8px rgba(37, 99, 235, 0.18), 0 0 15px rgba(245, 158, 11, 0.12);
+                border-color: rgba(56, 189, 248, 0.65);
+                box-shadow: 0 20px 35px -10px rgba(14, 165, 233, 0.18), 0 8px 18px -6px rgba(245, 158, 11, 0.12);
+            }
+            .joy-card:hover::before {
+                opacity: 1;
             }
         }
 
-        .pro-card:active {
-            transform: scale(0.98);
+        .joy-card:active {
+            transform: scale(0.985);
         }
 
-        /* Background Grid Pattern */
-        .bg-tech-grid {
-            background-size: 32px 32px;
-            background-image: 
-                linear-gradient(to right, rgba(37, 99, 235, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(37, 99, 235, 0.04) 1px, transparent 1px);
+        /* Staggered Entrance Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        /* Running Ticker Animation */
+        .animate-enter {
+            animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .delay-1 { animation-delay: 0.06s; }
+        .delay-2 { animation-delay: 0.12s; }
+        .delay-3 { animation-delay: 0.18s; }
+        .delay-4 { animation-delay: 0.24s; }
+        .delay-5 { animation-delay: 0.30s; }
+        .delay-6 { animation-delay: 0.36s; }
+        .delay-7 { animation-delay: 0.42s; }
+
+        /* Floating gentle animation for badges */
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-float-gentle {
+            animation: floatGentle 3.5s ease-in-out infinite;
+        }
+
+        /* Marquee Ticker */
         @keyframes marquee {
             0% { transform: translateX(0%); }
             100% { transform: translateX(-50%); }
         }
-        .animate-marquee {
+        .animate-marquee-smooth {
             display: flex;
             width: max-content;
-            animation: marquee 26s linear infinite;
+            animation: marquee 30s linear infinite;
         }
-        .animate-marquee:hover {
+        .animate-marquee-smooth:hover {
             animation-play-state: paused;
         }
 
         /* Custom Scrollbar */
         .custom-scrollbar::-webkit-scrollbar {
-            width: 5px;
+            width: 6px;
         }
         .custom-scrollbar::-webkit-scrollbar-track {
             background: #f1f5f9;
-            border-radius: 4px;
+            border-radius: 8px;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb {
             background: #93c5fd;
-            border-radius: 4px;
+            border-radius: 8px;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #3b82f6;
+            background: #38bdf8;
         }
     </style>
 </head>
-<body class="bg-tech-grid min-h-screen flex flex-col justify-between selection:bg-blue-600 selection:text-white">
+<body class="selection:bg-sky-500 selection:text-white relative min-h-screen flex flex-col justify-between">
 
-    <!-- TOP NAVIGATION BAR (PUTIH - BIRU MODERN) -->
-    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-blue-100 shadow-xs">
-        <div class="max-w-5xl mx-auto px-4 py-2.5 sm:px-6 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <!-- Logo with dual-ring blue & yellow -->
-                <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full p-0.5 bg-gradient-to-tr from-blue-600 via-amber-400 to-sky-400 shadow-sm flex items-center justify-center shrink-0">
-                    <img src="./logo.png" alt="Logo SLBN 2 Pemalang" class="w-full h-full object-contain rounded-full bg-white p-1">
+    <!-- SOFT PASTEL BACKGROUND BLOBS -->
+    <div class="pastel-bg">
+        <div class="pastel-blob blob-sky"></div>
+        <div class="pastel-blob blob-sunny"></div>
+        <div class="pastel-blob blob-mint"></div>
+        <div class="pastel-blob blob-coral"></div>
+    </div>
+
+    <!-- DOT PATTERN OVERLAY -->
+    <div class="fixed inset-0 dot-pattern pointer-events-none z-0"></div>
+
+    <!-- ========================================== -->
+    <!-- HEADER NAVBAR: CERIA, BERSIH & PROFESIONAL -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-xl border-b border-sky-100 shadow-sm shadow-sky-900/5">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+            
+            <!-- School Brand Identity -->
+            <div class="flex items-center space-x-2.5 sm:space-x-3.5 min-w-0 group cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <div class="relative w-10 h-10 sm:w-12 sm:h-12 rounded-2xl p-0.5 bg-gradient-to-tr from-sky-500 via-amber-400 to-emerald-400 shadow-md shadow-sky-500/20 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3 flex items-center justify-center shrink-0">
+                    <img src="./logo.png" alt="Logo SLBN 2 Pemalang" class="w-full h-full object-contain rounded-[14px] bg-white p-1">
+                    <span class="absolute -bottom-1 -right-1 w-3 h-3 sm:w-3.5 sm:h-3.5 bg-emerald-500 border-2 border-white rounded-full animate-pulse"></span>
                 </div>
-                <div>
-                    <h1 class="font-brand font-bold text-xs sm:text-sm text-slate-900 tracking-wide uppercase leading-tight">
-                        SLB NEGERI 2 PEMALANG
-                    </h1>
-                    <p class="text-[10px] sm:text-xs text-blue-600 font-semibold">Portal Data Kurikulum Terpadu</p>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-display font-bold text-xs sm:text-base text-slate-900 tracking-wide uppercase leading-tight truncate">
+                            SLB NEGERI 2 PEMALANG
+                        </h1>
+                        <span class="hidden sm:inline-block text-[9px] font-bold px-2 py-0.5 bg-slate-100 text-slate-600 border border-slate-200 rounded-full uppercase shrink-0">Unofficial</span>
+                    </div>
+                    <p class="text-[10px] sm:text-xs text-sky-600 font-semibold flex items-center gap-1.5 mt-0.5 truncate">
+                        <i class="fas fa-shapes text-[10px] text-amber-500 shrink-0"></i>
+                        <span class="truncate">Portal Data Kurikulum Terpadu</span>
+                    </p>
                 </div>
             </div>
 
-            <!-- User Welcome Pill & History Trigger -->
-            <div class="flex items-center gap-2">
-                <button onclick="openHistoryModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-full text-[10px] text-amber-900 font-bold transition-colors cursor-pointer shadow-2xs">
-                    <i class="fas fa-history text-amber-600"></i>
-                    <span id="navVisitorCount" class="font-mono">Buku Tamu</span>
+            <!-- Header Quick Actions & User Status -->
+            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <!-- Guestbook / Buku Tamu Button -->
+                <button onclick="openHistoryModal()" 
+                        class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 bg-amber-50 hover:bg-amber-100 border border-amber-200 hover:border-amber-300 rounded-full text-[11px] sm:text-xs text-amber-800 font-bold transition-all duration-300 cursor-pointer shadow-xs hover:shadow-sm active:scale-95 whitespace-nowrap">
+                    <i class="fas fa-address-book text-amber-500"></i>
+                    <span id="navVisitorCount" class="font-mono-code text-[10px] sm:text-[11px]">Buku Tamu</span>
                 </button>
-                <div id="userBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 bg-blue-50 border border-blue-200 rounded-full text-[10px] text-blue-900 font-semibold shadow-2xs">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span id="navUserName" class="font-bold">Pengunjung</span>
+
+                <!-- Current User Badge -->
+                <div id="userBadge" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 bg-sky-50 border border-sky-200 rounded-full text-xs text-sky-900 font-semibold shadow-xs">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="text-slate-500">Halo,</span>
+                    <span id="navUserName" class="font-bold text-sky-700">Pengunjung</span>
                 </div>
             </div>
+
         </div>
     </header>
 
-    <!-- TICKER RUNNING INFO (BERSIH & ELEGAN) -->
-    <div class="bg-gradient-to-r from-blue-900 via-blue-800 to-blue-900 text-white border-y border-blue-700 text-xs py-2 px-3 relative overflow-hidden shadow-xs">
-        <div class="max-w-5xl mx-auto flex items-center gap-2.5">
-            <div class="flex items-center gap-1.5 shrink-0 bg-amber-400 text-slate-950 px-2 py-0.5 rounded font-brand font-bold text-[10px] tracking-wider uppercase shadow-xs">
-                <i class="fas fa-bullhorn text-[10px]"></i>
-                <span class="hidden xs:inline">Info</span>
+    <!-- ========================================== -->
+    <!-- TICKER RUNNING INFO: CERIA & INFORMATIF    -->
+    <!-- ========================================== -->
+    <div class="relative z-30 bg-gradient-to-r from-sky-600 via-blue-600 to-teal-600 text-white text-xs py-2 px-3 shadow-sm overflow-hidden">
+        <div class="max-w-6xl mx-auto flex items-center gap-3">
+            <!-- Ticker Tag -->
+            <div class="flex items-center gap-1.5 shrink-0 bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full font-display font-bold text-[10px] tracking-wider uppercase shadow-sm">
+                <i class="fas fa-bullhorn text-[10px] animate-bounce"></i>
+                <span>WARTA</span>
             </div>
             
+            <!-- Ticker Running Text -->
             <div class="w-full overflow-hidden relative">
-                <!-- Fade edges for mobile -->
-                <div class="absolute left-0 top-0 bottom-0 w-4 bg-gradient-to-r from-blue-900 to-transparent z-10 pointer-events-none"></div>
-                <div class="absolute right-0 top-0 bottom-0 w-4 bg-gradient-to-l from-blue-900 to-transparent z-10 pointer-events-none"></div>
+                <!-- Fade Edges -->
+                <div class="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-sky-600 to-transparent z-10 pointer-events-none"></div>
+                <div class="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-teal-600 to-transparent z-10 pointer-events-none"></div>
 
-                <div class="animate-marquee whitespace-nowrap flex gap-8 items-center cursor-pointer text-xs font-medium text-blue-50">
+                <div class="animate-marquee-smooth whitespace-nowrap flex gap-10 items-center cursor-pointer text-xs font-medium text-sky-50">
                     <!-- SET 1 -->
-                    <div class="flex gap-8 items-center">
+                    <div class="flex gap-10 items-center">
                         <span class="flex items-center gap-2">
-                            <span class="bg-amber-400 text-slate-950 font-bold text-[9px] px-1.5 py-0.5 rounded uppercase">MPLS</span>
+                            <span class="bg-amber-300 text-slate-950 font-bold text-[9px] px-2 py-0.5 rounded-full uppercase">MPLS 2026</span>
                             Masa Pengenalan Lingkungan Sekolah berlangsung serentak pada 13 hingga 17 Juli 2026
                         </span>
-                        <span class="text-blue-300">•</span>
+                        <span class="text-amber-300 font-bold">•</span>
                         <span class="flex items-center gap-2">
-                            <span class="bg-white/20 text-white border border-white/30 font-bold text-[9px] px-1.5 py-0.5 rounded uppercase">Kokurikuler</span>
+                            <span class="bg-white/20 border border-white/30 text-white font-bold text-[9px] px-2 py-0.5 rounded-full uppercase">Kokurikuler</span>
                             Kegiatan berlangsung pada 15 September 2026 - 25 September 2026.
                         </span>
-                        <span class="text-blue-300">•</span>
+                        <span class="text-amber-300 font-bold">•</span>
                         <span class="flex items-center gap-2">
-                            <span class="bg-emerald-400 text-slate-950 font-bold text-[9px] px-1.5 py-0.5 rounded uppercase">Workshop BPMPTP</span>
+                            <span class="bg-emerald-300 text-slate-950 font-bold text-[9px] px-2 py-0.5 rounded-full uppercase">Workshop BPMPTP</span>
                             Peningkatan kemampuan Guru dan Tenaga Kependidikan pada bidang IT 8 Juni dan 9 Juni 2026
                         </span>
                     </div>
 
                     <!-- SET 2 -->
-                    <div class="flex gap-8 items-center" aria-hidden="true">
+                    <div class="flex gap-10 items-center" aria-hidden="true">
                         <span class="flex items-center gap-2">
-                            <span class="bg-amber-400 text-slate-950 font-bold text-[9px] px-1.5 py-0.5 rounded uppercase">MPLS</span>
-                            Masa Pengenalan Lingkungan Sekolah resmi berlangsung serentak pada 13 hingga 17 Juli 2026
+                            <span class="bg-amber-300 text-slate-950 font-bold text-[9px] px-2 py-0.5 rounded-full uppercase">MPLS 2026</span>
+                            Masa Pengenalan Lingkungan Sekolah berlangsung serentak pada 13 hingga 17 Juli 2026
                         </span>
-                        <span class="text-blue-300">•</span>
+                        <span class="text-amber-300 font-bold">•</span>
                         <span class="flex items-center gap-2">
-                            <span class="bg-white/20 text-white border border-white/30 font-bold text-[9px] px-1.5 py-0.5 rounded uppercase">Kokurikuler</span>
+                            <span class="bg-white/20 border border-white/30 text-white font-bold text-[9px] px-2 py-0.5 rounded-full uppercase">Kokurikuler</span>
                             Kognitif: (Coming Soon) perangkat materi baru.
                         </span>
-                        <span class="text-blue-300">•</span>
+                        <span class="text-amber-300 font-bold">•</span>
                         <span class="flex items-center gap-2">
-                            <span class="bg-emerald-400 text-slate-950 font-bold text-[9px] px-1.5 py-0.5 rounded uppercase">Bakat Minat</span>
+                            <span class="bg-rose-300 text-slate-950 font-bold text-[9px] px-2 py-0.5 rounded-full uppercase">Bakat Minat</span>
                             Inklusi diselenggarakan setiap hari Jum'at Minggu Ke-3.
                         </span>
                     </div>
@@ -172,302 +329,398 @@
         </div>
     </div>
 
-    <!-- MAIN DASHBOARD CONTENT -->
-    <main class="max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 sm:px-6 flex-1 space-y-6">
+    <!-- ========================================== -->
+    <!-- MAIN INTERFACE DASHBOARD                   -->
+    <!-- ========================================== -->
+    <main class="relative z-10 max-w-6xl w-full mx-auto px-4 py-7 sm:py-9 sm:px-6 flex-1 space-y-8">
         
-        <!-- HERO BANNER (FOKUS KURIKULUM TANPA TOMBOL MENGGANTUNG) -->
-        <div class="relative bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-900 border border-blue-600 rounded-2xl p-5 sm:p-7 shadow-xl shadow-blue-500/10 overflow-hidden text-white">
-            <!-- Accent glow decoration -->
-            <div class="absolute -top-12 -right-12 w-52 h-52 bg-sky-400/25 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-10 -left-10 w-48 h-48 bg-amber-400/20 rounded-full blur-3xl pointer-events-none"></div>
+        <!-- HERO BANNER WITH UPLOADED SLBN 2 PEMALANG PHOTO (FIT & PROPER) -->
+        <section class="relative bg-gradient-to-br from-sky-600 via-blue-600 to-teal-500 rounded-[2rem] shadow-2xl shadow-sky-900/15 border-4 border-white overflow-hidden animate-enter p-5 sm:p-8 lg:p-9">
+            
+            <!-- Playful Decorative Floating Shapes -->
+            <div class="absolute top-4 left-6 w-24 h-24 bg-amber-300/20 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-10 left-1/3 w-36 h-36 bg-white/15 rounded-full blur-3xl pointer-events-none"></div>
 
-            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="space-y-2 max-w-xl">
-                    <div class="inline-flex items-center gap-2 bg-white/15 border border-white/25 px-2.5 py-1 rounded-md text-[10px] text-blue-100 font-bold uppercase tracking-wider backdrop-blur-xs">
-                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                        Sistem Informasi Kurikulum
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center relative z-10">
+                
+                <!-- Left Column: Content & Navigation Intro -->
+                <div class="lg:col-span-6 flex flex-col justify-between text-white order-2 lg:order-1">
+                    <div class="space-y-3.5">
+                        <div class="inline-flex items-center gap-2 bg-white/20 border border-white/35 px-3.5 py-1 rounded-full text-[11px] text-white font-bold uppercase tracking-wider backdrop-blur-md shadow-xs">
+                            <span class="w-2 h-2 rounded-full bg-amber-300 animate-ping"></span>
+                            <span>Sistem Informasi Kurikulum &bull; 2026</span>
+                        </div>
+                        
+                        <h1 class="font-display text-3xl sm:text-4xl xl:text-5xl font-bold tracking-tight text-white uppercase leading-tight drop-shadow-xs">
+                            DATA <span class="text-amber-300">KURIKULUM</span>
+                        </h1>
+                        
+                        <p class="text-xs sm:text-sm md:text-base text-sky-50 leading-relaxed font-normal">
+                            Pusat navigasi terintegrasi perangkat ajar digital, instrumen AI cerdas, evaluasi kurikulum, dan akreditasi SLB Negeri 2 Pemalang yang ramah anak dan inklusif.
+                        </p>
+
+                        <!-- Feature Pills -->
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            <span class="text-[11px] px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white font-medium flex items-center gap-1.5 backdrop-blur-xs">
+                                <i class="fas fa-heart text-rose-300 text-xs"></i> Ramah Anak & Inklusif
+                            </span>
+                            <span class="text-[11px] px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white font-medium flex items-center gap-1.5 backdrop-blur-xs">
+                                <i class="fas fa-sparkles text-amber-300 text-xs"></i> Terintegrasi AI Studio
+                            </span>
+                            <span class="text-[11px] px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white font-medium flex items-center gap-1.5 backdrop-blur-xs">
+                                <i class="fas fa-cloud-arrow-up text-emerald-300 text-xs"></i> Cloud Repository
+                            </span>
+                        </div>
                     </div>
-                    <h1 class="font-brand text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white uppercase leading-tight">
-                        DATA KURIKULUM
-                    </h1>
-                    <p class="text-xs sm:text-sm text-blue-100 leading-relaxed">
-                        Pusat navigasi terintegrasi perangkat ajar digital, instrumen AI, evaluasi kurikulum, dan akreditasi SLB Negeri 2 Pemalang.
-                    </p>
+
+                    <!-- Status Pelayanan -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-5 mt-6 border-t border-white/20">
+                        <div class="inline-flex items-center gap-2 bg-emerald-400/20 border border-emerald-200/50 text-white px-3.5 py-1.5 rounded-full text-xs font-bold backdrop-blur-xs">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></span>
+                            Pelayanan Aktif
+                        </div>
+                    </div>
                 </div>
 
-                <div class="hidden sm:flex flex-col items-end gap-1.5 shrink-0 text-right">
-                    <span class="text-[10px] uppercase tracking-widest text-blue-200 font-bold">Status Sistem</span>
-                    <span class="inline-flex items-center gap-1.5 bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 px-3 py-1 rounded-full text-xs font-semibold">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                        Pelayanan Aktif
-                    </span>
+                <!-- Right Column: Framed Group Photo (Aspect 4:3 Fit & Proper, No Cropped Faces) -->
+                <div class="lg:col-span-6 order-1 lg:order-2">
+                    <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden border-4 border-white/90 shadow-2xl bg-gradient-to-br from-sky-100 to-amber-50 aspect-[4/3] group flex items-center justify-center">
+                        <img src="./header-slbn2.jpg" 
+                             alt="Guru dan Siswa SLB Negeri 2 Pemalang" 
+                             class="w-full h-full object-cover object-[50%_46%] transition-transform duration-700 group-hover:scale-105 relative z-10"
+                             onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='file:///C:/Users/SLB_2%20-%20ACER%2001/.gemini/antigravity/brain/9cf44acb-d501-4d26-8964-e2b2f7f29893/.user_uploaded/media_1795831466943_2def0994.jpg';}else{this.style.display='none';}">
+                        
+                        <!-- Fallback Info if image file is not yet in folder -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-slate-500 z-0">
+                            <i class="fas fa-image text-3xl text-sky-400 mb-2"></i>
+                            <p class="text-xs font-bold text-slate-700">Foto Header Belum Tersedia</p>
+                            <p class="text-[11px] text-slate-500 mt-1">Simpan foto di folder project dengan nama <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-mono-code text-sky-700">header-slbn2.jpg</code></p>
+                        </div>
+                        
+                        <!-- Subtle Bottom Vignette for Badge Readability -->
+                        <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-900/55 via-slate-900/15 to-transparent pointer-events-none"></div>
+
+                        <!-- Floating Joyful Badge on Photo -->
+                        <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 flex items-center justify-between gap-2 pointer-events-none">
+                            <div class="bg-white/95 backdrop-blur-md text-slate-800 px-3 py-1.5 rounded-2xl shadow-lg border border-white flex items-center gap-2 animate-float-gentle">
+                                <span class="w-6 h-6 rounded-full bg-amber-400 text-slate-900 flex items-center justify-center text-xs shrink-0">
+                                    <i class="fas fa-smile-beam"></i>
+                                </span>
+                                <div class="leading-tight">
+                                    <span class="block text-[10px] font-display font-bold text-sky-700 uppercase">Keluarga Besar SLBN 2 Pemalang</span>
+                                    <span class="block text-[9px] text-slate-500 font-semibold">Ceria, Inklusif &amp; Berprestasi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
             </div>
-        </div>
+        </section>
 
-        <!-- SECTION: MENU UTAMA DATABASE -->
-        <div class="space-y-3">
-            <div class="flex items-center justify-between px-1">
-                <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-sm bg-blue-600"></span>
-                    <h2 class="font-brand font-bold text-xs sm:text-sm text-slate-800 tracking-wider uppercase">
+        <!-- SECTION: KATALOG LAYANAN & BERKAS DIGITAL -->
+        <div class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-3.5 h-3.5 rounded-md bg-gradient-to-tr from-sky-500 to-amber-400 shadow-xs"></span>
+                    <h2 class="font-display font-bold text-base sm:text-lg text-slate-800 tracking-wide uppercase">
                         Katalog Layanan & Berkas Digital
                     </h2>
                 </div>
-                <span class="text-[10px] text-blue-600 font-bold uppercase tracking-wider bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+                <span class="self-start sm:self-auto text-[11px] text-sky-700 font-mono-code font-bold uppercase tracking-wider bg-sky-100/80 px-3 py-1 rounded-full border border-sky-200">
                     7 Menu Utama
                 </span>
             </div>
 
-            <!-- GRID MENU (RESPONSIF: 1 Kolom di HP, 2 Kolom di Tablet, 3 Kolom di Layar Lebar) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <!-- GRID MENU (RESPONSIVE: 1 Kolom HP, 2 Kolom Tablet, 3 Kolom Layar Lebar) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4.5">
                 
                 <!-- 1. Administrasi Kelas Digital -->
                 <a href="https://kurikulumslbn2pemalang.github.io/administrasikelasdigital/" target="_blank" rel="noopener noreferrer"
-                   class="pro-card rounded-xl p-4 flex flex-col justify-between group">
+                   class="joy-card p-5 flex flex-col justify-between group animate-enter delay-1">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-sky-400 to-blue-500"></div>
                     <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 rounded-lg bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center text-base group-hover:scale-105 group-hover:bg-blue-600 group-hover:text-white transition-all shadow-2xs">
+                        <div class="flex items-center justify-between mb-4 pt-1">
+                            <div class="w-12 h-12 rounded-2xl bg-sky-100 border border-sky-200 text-sky-600 flex items-center justify-center text-xl group-hover:scale-110 group-hover:rotate-3 group-hover:bg-sky-500 group-hover:text-white transition-all duration-300 shadow-xs">
                                 <i class="fas fa-laptop-code"></i>
                             </div>
-                            <span class="text-[9px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded uppercase">Digital</span>
+                            <span class="text-[10px] font-bold text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full uppercase">Digital</span>
                         </div>
-                        <h3 class="font-brand font-bold text-xs sm:text-sm text-slate-900 uppercase group-hover:text-blue-600 transition-colors leading-snug">
+                        <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 uppercase group-hover:text-sky-600 transition-colors leading-snug">
                             Administrasi Kelas Digital
                         </h3>
-                        <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
                             Platform pembelajaran digital dan pengelolaan kelas online.
                         </p>
                     </div>
-                    <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-blue-600 group-hover:text-blue-700 font-bold">
+                    <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-sky-600 group-hover:text-sky-700 font-bold">
                         <span>Buka Platform</span>
-                        <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        <div class="w-7 h-7 rounded-full bg-sky-50 group-hover:bg-sky-100 flex items-center justify-center transition-colors">
+                            <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </div>
                     </div>
                 </a>
 
                 <!-- 2. Administrasi Generate AI -->
                 <a href="https://kurikulumslbn2pml.ai.studio/" target="_blank" rel="noopener noreferrer"
-                   class="pro-card rounded-xl p-4 flex flex-col justify-between group">
+                   class="joy-card p-5 flex flex-col justify-between group animate-enter delay-2">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 to-orange-400"></div>
                     <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 rounded-lg bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center text-base group-hover:scale-105 group-hover:bg-amber-500 group-hover:text-white transition-all shadow-2xs">
+                        <div class="flex items-center justify-between mb-4 pt-1">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-100 border border-amber-200 text-amber-600 flex items-center justify-center text-xl group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-amber-500 group-hover:text-white transition-all duration-300 shadow-xs">
                                 <i class="fas fa-robot"></i>
                             </div>
-                            <span class="text-[9px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded uppercase">AI Assistant</span>
+                            <span class="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full uppercase">AI Assistant</span>
                         </div>
-                        <h3 class="font-brand font-bold text-xs sm:text-sm text-slate-900 uppercase group-hover:text-amber-600 transition-colors leading-snug">
+                        <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 uppercase group-hover:text-amber-600 transition-colors leading-snug">
                             Administrasi Generate AI
                         </h3>
-                        <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
                             Asisten AI cerdas untuk merancang administrasi & perangkat ajar.
                         </p>
                     </div>
-                    <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-amber-600 group-hover:text-amber-700 font-bold">
+                    <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-amber-600 group-hover:text-amber-700 font-bold">
                         <span>Akses Studio AI</span>
-                        <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        <div class="w-7 h-7 rounded-full bg-amber-50 group-hover:bg-amber-100 flex items-center justify-center transition-colors">
+                            <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </div>
                     </div>
                 </a>
 
                 <!-- 3. Upload RPP / Modul Ajar -->
                 <a href="https://guruinovatif-my.sharepoint.com/:f:/p/mohammadtrihatmodjo/IgCp1poBYqWNQKMOXymCSkKNAQm5UFxSaw__BDNpZKJ3JGo" target="_blank" rel="noopener noreferrer"
-                   class="pro-card rounded-xl p-4 flex flex-col justify-between group">
+                   class="joy-card p-5 flex flex-col justify-between group animate-enter delay-3">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-500"></div>
                     <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 rounded-lg bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center text-base group-hover:scale-105 group-hover:bg-blue-600 group-hover:text-white transition-all shadow-2xs">
+                        <div class="flex items-center justify-between mb-4 pt-1">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-100 border border-blue-200 text-blue-600 flex items-center justify-center text-xl group-hover:scale-110 group-hover:rotate-3 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-xs">
                                 <i class="fas fa-cloud-arrow-up"></i>
                             </div>
-                            <span class="text-[9px] font-bold text-slate-600 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded uppercase">Cloud</span>
+                            <span class="text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full uppercase">Cloud</span>
                         </div>
-                        <h3 class="font-brand font-bold text-xs sm:text-sm text-slate-900 uppercase group-hover:text-blue-600 transition-colors leading-snug">
+                        <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 uppercase group-hover:text-blue-600 transition-colors leading-snug">
                             Upload RPP / Modul Ajar
                         </h3>
-                        <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
                             Administrasi perangkat mengajar guru SLB Negeri 2 Pemalang.
                         </p>
                     </div>
-                    <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-blue-600 group-hover:text-blue-700 font-bold">
+                    <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-blue-600 group-hover:text-blue-700 font-bold">
                         <span>Unggah Dokumen</span>
-                        <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        <div class="w-7 h-7 rounded-full bg-blue-50 group-hover:bg-blue-100 flex items-center justify-center transition-colors">
+                            <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </div>
                     </div>
                 </a>
 
                 <!-- 4. Upload Dokumen ATP -->
                 <a href="https://guruinovatif-my.sharepoint.com/:f:/p/mohammadtrihatmodjo/IgBNKFkwpZMAQ5rmCuasVA6cATBSrfFmh_YCU_k6H2avD9A" target="_blank" rel="noopener noreferrer"
-                   class="pro-card rounded-xl p-4 flex flex-col justify-between group">
+                   class="joy-card p-5 flex flex-col justify-between group animate-enter delay-4">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 to-cyan-500"></div>
                     <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 rounded-lg bg-sky-50 border border-sky-200 text-sky-600 flex items-center justify-center text-base group-hover:scale-105 group-hover:bg-sky-600 group-hover:text-white transition-all shadow-2xs">
+                        <div class="flex items-center justify-between mb-4 pt-1">
+                            <div class="w-12 h-12 rounded-2xl bg-teal-100 border border-teal-200 text-teal-600 flex items-center justify-center text-xl group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-teal-500 group-hover:text-white transition-all duration-300 shadow-xs">
                                 <i class="fas fa-folder-tree"></i>
                             </div>
-                            <span class="text-[9px] font-bold text-sky-700 bg-sky-50 border border-sky-200 px-2 py-0.5 rounded uppercase">Fase Belajar</span>
+                            <span class="text-[10px] font-bold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full uppercase">Fase Belajar</span>
                         </div>
-                        <h3 class="font-brand font-bold text-xs sm:text-sm text-slate-900 uppercase group-hover:text-sky-600 transition-colors leading-snug">
+                        <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 uppercase group-hover:text-teal-600 transition-colors leading-snug">
                             Upload Dokumen ATP
                         </h3>
-                        <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
                             Alur Tujuan Pembelajaran per Fase (SDLB, SMPLB, SMALB).
                         </p>
                     </div>
-                    <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-sky-600 group-hover:text-sky-700 font-bold">
+                    <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-teal-600 group-hover:text-teal-700 font-bold">
                         <span>Unggah ATP</span>
-                        <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        <div class="w-7 h-7 rounded-full bg-teal-50 group-hover:bg-teal-100 flex items-center justify-center transition-colors">
+                            <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </div>
                     </div>
                 </a>
 
                 <!-- 5. Dokumen Administrasi Kelas 2026/2027 -->
                 <a href="https://drive.google.com/drive/folders/1kWzv7YWSLIoq5mlo_kW8TkiurIiGFcOW?usp=sharing" target="_blank" rel="noopener noreferrer"
-                   class="pro-card rounded-xl p-4 flex flex-col justify-between group">
+                   class="joy-card p-5 flex flex-col justify-between group animate-enter delay-5">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-violet-500 to-purple-500"></div>
                     <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center text-base group-hover:scale-105 group-hover:bg-slate-800 group-hover:text-white transition-all shadow-2xs">
+                        <div class="flex items-center justify-between mb-4 pt-1">
+                            <div class="w-12 h-12 rounded-2xl bg-violet-100 border border-violet-200 text-violet-600 flex items-center justify-center text-xl group-hover:scale-110 group-hover:rotate-3 group-hover:bg-violet-600 group-hover:text-white transition-all duration-300 shadow-xs">
                                 <i class="fas fa-box-archive"></i>
                             </div>
-                            <span class="text-[9px] font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded uppercase">Arsip</span>
+                            <span class="text-[10px] font-bold text-violet-700 bg-violet-50 border border-violet-200 px-2.5 py-0.5 rounded-full uppercase">Arsip</span>
                         </div>
-                        <h3 class="font-brand font-bold text-xs sm:text-sm text-slate-900 uppercase group-hover:text-blue-600 transition-colors leading-snug">
+                        <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 uppercase group-hover:text-violet-600 transition-colors leading-snug">
                             Dokumen Administrasi Kelas 2026/2027
                         </h3>
-                        <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
                             Kumpulan berkas digital & template administrasi kelas terkini.
                         </p>
                     </div>
-                    <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-700 group-hover:text-blue-600 font-bold">
+                    <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-violet-600 group-hover:text-violet-700 font-bold">
                         <span>Buka Arsip Google Drive</span>
-                        <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        <div class="w-7 h-7 rounded-full bg-violet-50 group-hover:bg-violet-100 flex items-center justify-center transition-colors">
+                            <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </div>
                     </div>
                 </a>
 
                 <!-- 6. Data Akreditasi 2026 -->
                 <a href="https://drive.google.com/drive/folders/1D95Ysqfx7pxsX_8vR-LFF5b0YUl87kxO?usp=sharing" target="_blank" rel="noopener noreferrer"
-                   class="pro-card rounded-xl p-4 flex flex-col justify-between group">
+                   class="joy-card p-5 flex flex-col justify-between group animate-enter delay-6">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 to-green-500"></div>
                     <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 rounded-lg bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center text-base group-hover:scale-105 group-hover:bg-blue-600 group-hover:text-white transition-all shadow-2xs">
+                        <div class="flex items-center justify-between mb-4 pt-1">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-100 border border-emerald-200 text-emerald-600 flex items-center justify-center text-xl group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300 shadow-xs">
                                 <i class="fas fa-shield-halved"></i>
                             </div>
-                            <span class="text-[9px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded uppercase">Mutu</span>
+                            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full uppercase">Mutu</span>
                         </div>
-                        <h3 class="font-brand font-bold text-xs sm:text-sm text-slate-900 uppercase group-hover:text-blue-600 transition-colors leading-snug">
+                        <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 uppercase group-hover:text-emerald-600 transition-colors leading-snug">
                             Data Akreditasi 2026
                         </h3>
-                        <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
                             Instrumen persiapan standarisasi mutu berkala sekolah.
                         </p>
                     </div>
-                    <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-blue-600 group-hover:text-blue-700 font-bold">
+                    <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-emerald-600 group-hover:text-emerald-700 font-bold">
                         <span>Buka Dokumen Akreditasi</span>
-                        <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        <div class="w-7 h-7 rounded-full bg-emerald-50 group-hover:bg-emerald-100 flex items-center justify-center transition-colors">
+                            <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </div>
                     </div>
                 </a>
 
                 <!-- 7. Dokumen Soal Kurikulum -->
                 <a href="https://guruinovatif-my.sharepoint.com/:f:/p/mohammadtrihatmodjo/IgBYwS2WgaSYSLG03MPfijmRAUmPJh6Pcmp2KmFVvcC2A_U?e=z6OPla" target="_blank" rel="noopener noreferrer"
-                   class="pro-card rounded-xl p-4 flex flex-col justify-between group sm:col-span-2 lg:col-span-1">
+                   class="joy-card p-5 flex flex-col justify-between group sm:col-span-2 lg:col-span-1 animate-enter delay-7">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-rose-400 to-orange-400"></div>
                     <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 rounded-lg bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center text-base group-hover:scale-105 group-hover:bg-amber-500 group-hover:text-white transition-all shadow-2xs">
+                        <div class="flex items-center justify-between mb-4 pt-1">
+                            <div class="w-12 h-12 rounded-2xl bg-rose-100 border border-rose-200 text-rose-500 flex items-center justify-center text-xl group-hover:scale-110 group-hover:rotate-3 group-hover:bg-rose-500 group-hover:text-white transition-all duration-300 shadow-xs">
                                 <i class="fas fa-file-signature"></i>
                             </div>
-                            <span class="text-[9px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded uppercase">Evaluasi</span>
+                            <span class="text-[10px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full uppercase">Evaluasi</span>
                         </div>
-                        <h3 class="font-brand font-bold text-xs sm:text-sm text-slate-900 uppercase group-hover:text-amber-600 transition-colors leading-snug">
+                        <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 uppercase group-hover:text-rose-600 transition-colors leading-snug">
                             Dokumen Soal Kurikulum
                         </h3>
-                        <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
                             Koleksi bank soal, instrumen asesmen, dan kisi-kisi evaluasi.
                         </p>
                     </div>
-                    <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-amber-600 group-hover:text-amber-700 font-bold">
+                    <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-rose-600 group-hover:text-rose-700 font-bold">
                         <span>Akses Bank Soal</span>
-                        <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        <div class="w-7 h-7 rounded-full bg-rose-50 group-hover:bg-rose-100 flex items-center justify-center transition-colors">
+                            <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </div>
                     </div>
                 </a>
 
             </div>
         </div>
 
-        <!-- SECTION: TIM KURIKULUM (DILETAKKAN DI BAWAH DENGAN ELEGAN) -->
-        <section class="mt-8 pt-4 border-t border-blue-200/60">
-            <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 rounded-2xl p-5 sm:p-7 text-white shadow-lg relative overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-5">
-                <div class="relative z-10 space-y-1 text-center sm:text-left">
-                    <span class="text-[10px] font-bold tracking-widest uppercase text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2.5 py-0.5 rounded">
-                        Struktur & Personalia
+        <!-- SECTION: TIM PENGEMBANG KURIKULUM (CERIA & ELEGAN) -->
+        <section class="mt-8 pt-2 animate-enter delay-7">
+            <div class="relative bg-gradient-to-r from-sky-700 via-blue-700 to-indigo-700 rounded-[2rem] p-6 sm:p-8 text-white shadow-xl shadow-blue-900/15 border-2 border-white/80 overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-6">
+                
+                <!-- Playful Glow Ornaments -->
+                <div class="absolute -right-10 -bottom-10 w-56 h-56 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute left-1/4 -top-10 w-44 h-44 bg-sky-300/25 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10 space-y-2 text-center lg:text-left max-w-xl">
+                    <span class="inline-flex items-center gap-1.5 text-[10px] font-display font-bold tracking-widest uppercase text-slate-950 bg-amber-300 px-3 py-1 rounded-full shadow-xs">
+                        <i class="fas fa-users"></i> Struktur & Personalia
                     </span>
-                    <h3 class="font-brand text-lg sm:text-xl font-extrabold uppercase mt-1">
+                    <h3 class="font-display text-xl sm:text-2xl font-bold uppercase mt-1 text-white">
                         Tim Pengembang Kurikulum
                     </h3>
-                    <p class="text-xs text-blue-200 max-w-md">
+                    <p class="text-xs sm:text-sm text-sky-100 leading-relaxed">
                         Kenali struktur kepemimpinan, waka kurikulum, dan jajaran tim pengembang kurikulum SLB Negeri 2 Pemalang.
                     </p>
                 </div>
 
-                <div class="relative z-10 shrink-0 w-full sm:w-auto">
+                <!-- Avatar Stack & Button -->
+                <div class="relative z-10 flex flex-col sm:flex-row items-center gap-4 w-full lg:w-auto justify-center">
+                    <div class="flex -space-x-3 overflow-hidden p-1">
+                        <img class="inline-block h-11 w-11 rounded-full ring-2 ring-amber-300 object-cover bg-white" src="./foto_eko.jpeg" alt="Kepala Sekolah" onerror="this.src='https://ui-avatars.com/api/?name=Eko+Budiyanto&background=1e40af&color=fff'">
+                        <img class="inline-block h-11 w-11 rounded-full ring-2 ring-white object-cover bg-white" src="./foto_hening.jpg" alt="Waka Kurikulum" onerror="this.src='https://ui-avatars.com/api/?name=Hening+Pradiarti&background=1e40af&color=fff'">
+                        <img class="inline-block h-11 w-11 rounded-full ring-2 ring-amber-300 object-cover bg-white" src="./foto_trihatmodjo.png" alt="Tim Kurikulum" onerror="this.src='https://ui-avatars.com/api/?name=Mohammad+Trihatmodjo&background=f59e0b&color=fff'">
+                        <div class="flex items-center justify-center h-11 w-11 rounded-full bg-white ring-2 ring-sky-200 text-xs font-bold text-sky-700 font-mono-code shadow-sm">
+                            +6
+                        </div>
+                    </div>
+
                     <button onclick="openTimKurikulum()" 
-                            class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-brand font-bold px-6 py-3 rounded-xl shadow-md transition-all cursor-pointer group active:scale-95">
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 hover:from-amber-200 hover:to-amber-400 text-slate-950 font-display font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-amber-500/25 transition-all duration-300 cursor-pointer group active:scale-95 hover:scale-103">
                         <i class="fas fa-users-viewfinder text-sm"></i>
                         <span class="text-xs uppercase tracking-wider">Buka Profil Tim</span>
                         <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
                     </button>
                 </div>
-
-                <!-- Ornamen Latar -->
-                <div class="absolute -right-8 -bottom-8 w-36 h-36 bg-blue-500/20 rounded-full blur-2xl pointer-events-none"></div>
-                <div class="absolute left-1/3 -top-8 w-32 h-32 bg-amber-400/15 rounded-full blur-2xl pointer-events-none"></div>
             </div>
         </section>
 
     </main>
 
-    <!-- FOOTER RESMI (BERSIH & ELEGAN) -->
-    <footer class="bg-white/80 backdrop-blur-md border-t border-blue-100 py-6 mt-8">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+    <!-- ========================================== -->
+    <!-- FOOTER RESMI: BERSIH, CERIA & PROFESIONAL  -->
+    <!-- ========================================== -->
+    <footer class="relative z-10 bg-white/85 backdrop-blur-xl border-t border-sky-100 py-7 mt-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
+            
             <div class="space-y-1">
-                <div class="flex items-center justify-center sm:justify-start gap-2">
-                    <span class="font-brand font-bold text-xs text-slate-900 uppercase tracking-wider">SLB Negeri 2 Pemalang</span>
-                    <span class="text-blue-500 font-bold">•</span>
-                    <span class="text-[11px] text-slate-500 font-medium">Tim Kurikulum &copy; 2026</span>
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                    <span class="font-display font-bold text-sm text-slate-900 uppercase tracking-wide">SLB Negeri 2 Pemalang</span>
+                    <span class="text-sky-500 font-bold">&bull;</span>
+                    <span class="text-xs text-slate-500 font-semibold">Tim Kurikulum &copy; 2026</span>
                 </div>
-                <p class="text-[10px] text-slate-500">Mewujudkan kurikulum inklusif, adaptif, dan berdaya saing global.</p>
+                <p class="text-xs text-slate-500">
+                    Mewujudkan kurikulum inklusif, adaptif, ramah anak, dan berdaya saing global.
+                </p>
             </div>
 
             <!-- Architect Signature Badge -->
-            <div class="inline-flex items-center gap-2.5 bg-blue-50 border border-blue-200/80 px-3 py-1.5 rounded-lg shadow-2xs">
-                <div class="w-5 h-5 rounded bg-blue-600 text-white flex items-center justify-center text-[10px]">
+            <div class="inline-flex items-center gap-3 bg-sky-50 border border-sky-200/80 px-4 py-2 rounded-2xl shadow-xs hover:border-sky-300 transition-colors">
+                <div class="w-7 h-7 rounded-xl bg-gradient-to-tr from-sky-500 to-blue-600 text-white flex items-center justify-center text-xs shadow-xs">
                     <i class="fas fa-code"></i>
                 </div>
-                <div class="text-left leading-none">
-                    <span class="text-[8px] font-bold tracking-widest text-slate-400 uppercase block">ARCHITECT BY</span>
-                    <span class="font-brand text-[10px] font-bold text-blue-900 tracking-wide uppercase">
+                <div class="text-left leading-tight">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-400 uppercase block">ARCHITECT BY</span>
+                    <span class="font-display text-xs font-bold text-sky-900 tracking-wide uppercase">
                         MOHAMMAD TRIHATMODJO
                     </span>
                 </div>
             </div>
+
         </div>
     </footer>
 
     <!-- ======================================================== -->
     <!-- MODAL POP UP WAJIB: BUKU TAMU & DAFTAR HADIR PENGUNJUNG   -->
     <!-- ======================================================== -->
-    <div id="modalDaftarHadir" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 p-3 sm:p-4">
-        <!-- Backdrop Blur (Tidak bisa ditutup dengan klik luar karena wajib isi) -->
-        <div class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm"></div>
+    <div id="modalDaftarHadir" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 p-4">
+        <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"></div>
         
-        <div class="relative bg-white border border-blue-200 p-6 sm:p-8 rounded-3xl shadow-2xl max-w-lg w-full transform scale-95 transition-transform duration-300 overflow-hidden" id="modalDaftarHadirContent">
+        <div class="relative bg-white border-2 border-sky-100 p-6 sm:p-8 rounded-3xl shadow-2xl max-w-lg w-full transform scale-95 transition-transform duration-300 overflow-hidden text-slate-800" id="modalDaftarHadirContent">
             
-            <!-- Ornamen Dekorasi -->
-            <div class="absolute -top-14 -right-14 w-36 h-36 bg-blue-500/10 rounded-full blur-2xl pointer-events-none"></div>
-            <div class="absolute -bottom-14 -left-14 w-36 h-36 bg-amber-400/15 rounded-full blur-2xl pointer-events-none"></div>
+            <!-- Top Rainbow Accent -->
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-sky-400 via-amber-400 to-emerald-400"></div>
+
+            <!-- Soft Decorative Ornaments -->
+            <div class="absolute -top-14 -right-14 w-36 h-36 bg-sky-200/40 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-14 -left-14 w-36 h-36 bg-amber-200/40 rounded-full blur-2xl pointer-events-none"></div>
 
             <div class="text-center relative z-10 space-y-3">
-                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-sky-400 text-white mx-auto flex items-center justify-center text-2xl shadow-lg shadow-blue-500/25 ring-4 ring-blue-50">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-sky-500 to-blue-600 text-white mx-auto flex items-center justify-center text-2xl shadow-lg shadow-sky-500/25 ring-4 ring-sky-50">
                     <i class="fas fa-clipboard-user"></i>
                 </div>
 
                 <div class="space-y-1">
-                    <span class="text-[10px] font-bold text-blue-700 uppercase tracking-widest bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+                    <span class="text-[10px] font-display font-bold text-sky-700 uppercase tracking-widest bg-sky-50 border border-sky-200 px-3.5 py-1 rounded-full">
                         Daftar Hadir Pengunjung
                     </span>
-                    <h2 class="font-brand text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug pt-1">
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-snug pt-1">
                         Selamat Datang di Portal Kurikulum SLB Negeri 2 Pemalang
                     </h2>
                     <p class="text-xs text-slate-600 leading-relaxed pt-1">
@@ -483,12 +736,12 @@
                         Nama Lengkap <span class="text-rose-500">*</span>
                     </label>
                     <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-sky-500">
                             <i class="fas fa-user text-xs"></i>
                         </div>
                         <input type="text" id="namaPengunjung" required 
                                placeholder="Contoh: Budi Santoso, S.Pd" 
-                               class="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition-all">
+                               class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all">
                     </div>
                 </div>
 
@@ -497,18 +750,18 @@
                         Instansi / Peran (Opsional)
                     </label>
                     <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-amber-500">
                             <i class="fas fa-school text-xs"></i>
                         </div>
                         <input type="text" id="instansiPengunjung" 
                                placeholder="Contoh: Guru SLBN 2 Pemalang / Tamu" 
-                               class="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition-all">
+                               class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all">
                     </div>
                 </div>
 
                 <div class="pt-2">
                     <button type="submit" 
-                            class="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-brand font-bold text-xs sm:text-sm rounded-xl shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98">
+                            class="w-full py-3.5 bg-gradient-to-r from-sky-500 via-blue-600 to-teal-500 hover:from-sky-600 hover:to-teal-600 text-white font-display font-bold text-xs sm:text-sm rounded-2xl shadow-lg shadow-sky-500/25 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer active:scale-98">
                         <span>Masuk ke Halaman Portal</span>
                         <i class="fas fa-arrow-right text-xs"></i>
                     </button>
@@ -516,7 +769,7 @@
             </form>
 
             <div class="mt-4 text-center">
-                <button type="button" onclick="openHistoryModal()" class="text-[11px] text-blue-600 hover:text-blue-800 font-semibold underline cursor-pointer">
+                <button type="button" onclick="openHistoryModal()" class="text-xs text-sky-600 hover:text-sky-800 font-semibold underline cursor-pointer">
                     <i class="fas fa-list-check mr-1"></i>Lihat Siapa Saja yang Sudah Berkunjung
                 </button>
             </div>
@@ -526,20 +779,20 @@
     <!-- ======================================================== -->
     <!-- MODAL POP UP: RIWAYAT / HISTORY PENGUNJUNG               -->
     <!-- ======================================================== -->
-    <div id="modalHistory" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 p-3 sm:p-4">
-        <div class="absolute inset-0 bg-slate-950/70 backdrop-blur-xs" onclick="closeHistoryModal()"></div>
+    <div id="modalHistory" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 p-4">
+        <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="closeHistoryModal()"></div>
         
-        <div class="relative bg-white border border-blue-200 p-5 sm:p-7 rounded-2xl shadow-2xl max-w-lg w-full transform scale-95 transition-transform duration-300 overflow-hidden" id="modalHistoryContent">
+        <div class="relative bg-white border-2 border-amber-100 p-5 sm:p-7 rounded-3xl shadow-2xl max-w-lg w-full transform scale-95 transition-transform duration-300 overflow-hidden text-slate-800" id="modalHistoryContent">
             
             <button onclick="closeHistoryModal()" class="absolute top-4 right-4 w-8 h-8 bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 rounded-full flex items-center justify-center transition-colors cursor-pointer z-20">
                 <i class="fas fa-times text-xs"></i>
             </button>
 
             <div class="text-center mb-4 relative z-10">
-                <span class="text-[10px] font-bold text-amber-700 uppercase tracking-widest bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+                <span class="text-[10px] font-display font-bold text-amber-700 uppercase tracking-widest bg-amber-50 border border-amber-200 px-3.5 py-1 rounded-full">
                     Buku Tamu Digital
                 </span>
-                <h3 class="font-brand text-lg sm:text-xl font-extrabold text-slate-900 uppercase tracking-wide mt-1.5">
+                <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 uppercase tracking-wide mt-2">
                     Riwayat Pengunjung
                 </h3>
                 <p class="text-xs text-slate-500">Daftar kehadiran pengunjung portal kurikulum</p>
@@ -551,9 +804,9 @@
                 <!-- Data akan di-generate via JavaScript -->
             </div>
 
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-                <span>Total Hadir: <b id="totalPengunjungCount" class="text-blue-700 font-bold">0</b></span>
-                <button onclick="closeHistoryModal()" class="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold cursor-pointer transition-colors">
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <span>Total Hadir: <b id="totalPengunjungCount" class="text-sky-700 font-bold font-mono-code">0</b></span>
+                <button onclick="closeHistoryModal()" class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold cursor-pointer transition-colors">
                     Tutup
                 </button>
             </div>
@@ -563,14 +816,13 @@
     <!-- ======================================================== -->
     <!-- MODAL POP UP: TIM KURIKULUM                              -->
     <!-- ======================================================== -->
-    <div id="modalTimKurikulum" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 p-3 sm:p-4">
-        <!-- Backdrop -->
-        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-xs" onclick="closeTimKurikulum()"></div>
+    <div id="modalTimKurikulum" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 p-4">
+        <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="closeTimKurikulum()"></div>
         
-        <div class="relative bg-white border border-blue-100 p-5 sm:p-7 rounded-2xl shadow-2xl max-w-4xl w-full transform scale-95 transition-transform duration-300 overflow-hidden" id="modalContent">
-            <!-- Background Glow -->
-            <div class="absolute -top-16 -left-16 w-40 h-40 bg-blue-200/50 blur-3xl rounded-full pointer-events-none"></div>
-            <div class="absolute -bottom-16 -right-16 w-40 h-40 bg-sky-200/50 blur-3xl rounded-full pointer-events-none"></div>
+        <div class="relative bg-white border-2 border-sky-100 p-5 sm:p-7 rounded-3xl shadow-2xl max-w-4xl w-full transform scale-95 transition-transform duration-300 overflow-hidden text-slate-800" id="modalContent">
+            <!-- Soft Background Glow -->
+            <div class="absolute -top-16 -left-16 w-40 h-40 bg-sky-200/50 blur-3xl rounded-full pointer-events-none"></div>
+            <div class="absolute -bottom-16 -right-16 w-40 h-40 bg-amber-200/50 blur-3xl rounded-full pointer-events-none"></div>
 
             <!-- Close Button -->
             <button onclick="closeTimKurikulum()" class="absolute top-4 right-4 w-8 h-8 bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 rounded-full flex items-center justify-center transition-colors cursor-pointer z-20">
@@ -578,68 +830,68 @@
             </button>
             
             <div class="text-center mb-5 relative z-10">
-                <span class="text-[10px] font-bold text-blue-700 uppercase tracking-widest bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+                <span class="text-[10px] font-display font-bold text-sky-700 uppercase tracking-widest bg-sky-50 border border-sky-200 px-3.5 py-1 rounded-full">
                     Struktur Organisasi
                 </span>
-                <h2 class="font-brand text-xl sm:text-2xl font-extrabold text-slate-900 uppercase tracking-wide mt-2">
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 uppercase tracking-wide mt-2">
                     Tim Kurikulum SLBN 2 Pemalang
                 </h2>
-                <div class="w-12 h-1 bg-gradient-to-r from-blue-500 via-amber-400 to-blue-500 mx-auto mt-2 rounded-full"></div>
+                <div class="w-16 h-1 bg-gradient-to-r from-sky-500 via-amber-400 to-emerald-400 mx-auto mt-2 rounded-full"></div>
             </div>
 
-            <!-- Diagram Struktur Tim (Scrollable di HP) -->
+            <!-- Diagram Struktur Tim -->
             <div class="space-y-4 relative z-10 max-h-[60vh] sm:max-h-[65vh] overflow-y-auto px-1 sm:px-3 pb-2 custom-scrollbar">
                 
                 <!-- Kepala Sekolah -->
-                <div class="flex flex-col items-center bg-blue-50/70 border border-blue-200 p-4 rounded-xl text-center mx-auto w-56 sm:w-64 shadow-xs">
+                <div class="flex flex-col items-center bg-gradient-to-b from-amber-50 to-white border border-amber-200 p-4 rounded-2xl text-center mx-auto w-56 sm:w-64 shadow-xs">
                     <img src="./foto_eko.jpeg" alt="Eko Budiyanto" class="w-20 h-20 sm:w-22 sm:h-22 rounded-full object-cover border-3 border-amber-400 mb-2.5 shadow-md" onerror="this.src='https://ui-avatars.com/api/?name=Eko+Budiyanto&background=1e40af&color=fff'">
-                    <span class="text-[9px] text-blue-900 bg-white border border-blue-200 px-2.5 py-0.5 rounded font-bold uppercase tracking-wider mb-1">Kepala Sekolah</span>
+                    <span class="text-[9px] text-amber-800 bg-amber-100 border border-amber-200 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider mb-1">Kepala Sekolah</span>
                     <p class="text-xs sm:text-sm font-bold text-slate-900">Eko Budiyanto, M.Pd</p>
                 </div>
                 
-                <div class="flex justify-center"><div class="w-[2px] h-4 bg-blue-200"></div></div>
+                <div class="flex justify-center"><div class="w-[2px] h-4 bg-sky-200"></div></div>
 
                 <!-- Waka Kurikulum -->
-                <div class="flex flex-col items-center bg-blue-50/70 border border-blue-200 p-4 rounded-xl text-center mx-auto w-56 sm:w-64 shadow-xs">
-                    <img src="./foto_hening.jpg" alt="Hening Pradiarti" class="w-20 h-20 sm:w-22 sm:h-22 rounded-full object-cover border-3 border-blue-600 mb-2.5 shadow-md" onerror="this.src='https://ui-avatars.com/api/?name=Hening+Pradiarti&background=1e40af&color=fff'">
-                    <span class="text-[9px] text-blue-900 bg-white border border-blue-200 px-2.5 py-0.5 rounded font-bold uppercase tracking-wider mb-1">Waka Kurikulum</span>
+                <div class="flex flex-col items-center bg-gradient-to-b from-sky-50 to-white border border-sky-200 p-4 rounded-2xl text-center mx-auto w-56 sm:w-64 shadow-xs">
+                    <img src="./foto_hening.jpg" alt="Hening Pradiarti" class="w-20 h-20 sm:w-22 sm:h-22 rounded-full object-cover border-3 border-sky-500 mb-2.5 shadow-md" onerror="this.src='https://ui-avatars.com/api/?name=Hening+Pradiarti&background=1e40af&color=fff'">
+                    <span class="text-[9px] text-sky-800 bg-sky-100 border border-sky-200 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider mb-1">Waka Kurikulum</span>
                     <p class="text-xs sm:text-sm font-bold text-slate-900">Hening Pradiarti, S.Pd</p>
                 </div>
 
-                <div class="flex justify-center"><div class="w-[2px] h-4 bg-blue-200"></div></div>
+                <div class="flex justify-center"><div class="w-[2px] h-4 bg-sky-200"></div></div>
 
                 <!-- Anggota -->
-                <div class="bg-slate-50 border border-slate-200 p-4 sm:p-5 rounded-xl">
-                    <p class="text-[11px] text-slate-600 font-bold uppercase tracking-wider mb-4 text-center">
+                <div class="bg-slate-50/80 border border-slate-200 p-4 sm:p-5 rounded-2xl">
+                    <p class="text-xs text-slate-600 font-display font-bold uppercase tracking-wider mb-4 text-center">
                         Anggota Tim Kurikulum
                     </p>
                     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 text-center">
-                        <div class="flex flex-col items-center bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
-                            <img src="./foto_tety.jpg" alt="Tetyningrum" class="w-16 h-16 rounded-full object-cover border-2 border-blue-400 mb-1.5" onerror="this.src='https://ui-avatars.com/api/?name=Tetyningrum&background=2563eb&color=fff'">
+                        <div class="flex flex-col items-center bg-white p-3 rounded-xl border border-slate-200 shadow-2xs hover:border-sky-300 transition-colors">
+                            <img src="./foto_tety.jpg" alt="Tetyningrum" class="w-16 h-16 rounded-full object-cover border-2 border-sky-400 mb-1.5" onerror="this.src='https://ui-avatars.com/api/?name=Tetyningrum&background=2563eb&color=fff'">
                             <span class="text-[11px] font-semibold text-slate-800">Tetyningrum, S.Pd</span>
                         </div>
-                        <div class="flex flex-col items-center bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
+                        <div class="flex flex-col items-center bg-white p-3 rounded-xl border border-amber-200 shadow-2xs hover:border-amber-400 transition-colors">
                             <img src="./foto_trihatmodjo.png" alt="Mohammad Trihatmodjo" class="w-16 h-16 rounded-full object-cover border-2 border-amber-400 mb-1.5" onerror="this.src='https://ui-avatars.com/api/?name=Mohammad+Trihatmodjo&background=f59e0b&color=fff'">
                             <span class="text-[11px] font-semibold text-slate-800 leading-tight">Moh. Trihatmodjo, S.Pd</span>
                         </div>
-                        <div class="flex flex-col items-center bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
-                            <img src="./foto_sri_anisah.jpg" alt="Sri Anisah" class="w-16 h-16 rounded-full object-cover border-2 border-blue-400 mb-1.5" onerror="this.src='https://ui-avatars.com/api/?name=Sri+Anisah&background=2563eb&color=fff'">
+                        <div class="flex flex-col items-center bg-white p-3 rounded-xl border border-slate-200 shadow-2xs hover:border-sky-300 transition-colors">
+                            <img src="./foto_sri_anisah.jpg" alt="Sri Anisah" class="w-16 h-16 rounded-full object-cover border-2 border-sky-400 mb-1.5" onerror="this.src='https://ui-avatars.com/api/?name=Sri+Anisah&background=2563eb&color=fff'">
                             <span class="text-[11px] font-semibold text-slate-800">Sri Anisah, S.Pd</span>
                         </div>
-                        <div class="flex flex-col items-center bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
-                            <img src="./foto_yeni.jpg" alt="Yeni Mardiasari" class="w-16 h-16 rounded-full object-cover border-2 border-blue-400 mb-1.5" onerror="this.src='https://ui-avatars.com/api/?name=Yeni+Mardiasari&background=2563eb&color=fff'">
+                        <div class="flex flex-col items-center bg-white p-3 rounded-xl border border-slate-200 shadow-2xs hover:border-sky-300 transition-colors">
+                            <img src="./foto_yeni.jpg" alt="Yeni Mardiasari" class="w-16 h-16 rounded-full object-cover border-2 border-sky-400 mb-1.5" onerror="this.src='https://ui-avatars.com/api/?name=Yeni+Mardiasari&background=2563eb&color=fff'">
                             <span class="text-[11px] font-semibold text-slate-800 leading-tight">Yeni Mardiasari, S.Pd</span>
                         </div>
-                        <div class="flex flex-col items-center bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
-                            <img src="./foto_amin.jpg" alt="Amin Mustofa" class="w-16 h-16 rounded-full object-cover border-2 border-blue-400 mb-1.5" onerror="this.src='https://ui-avatars.com/api/?name=Amin+Mustofa&background=2563eb&color=fff'">
+                        <div class="flex flex-col items-center bg-white p-3 rounded-xl border border-slate-200 shadow-2xs hover:border-sky-300 transition-colors">
+                            <img src="./foto_amin.jpg" alt="Amin Mustofa" class="w-16 h-16 rounded-full object-cover border-2 border-sky-400 mb-1.5" onerror="this.src='https://ui-avatars.com/api/?name=Amin+Mustofa&background=2563eb&color=fff'">
                             <span class="text-[11px] font-semibold text-slate-800">Amin Mustofa, S.Pd</span>
                         </div>
-                        <div class="flex flex-col items-center bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
-                            <img src="./foto_norma.jpg" alt="Normasari" class="w-16 h-16 rounded-full object-cover border-2 border-blue-400 mb-1.5" onerror="this.src='https://ui-avatars.com/api/?name=Normasari&background=2563eb&color=fff'">
+                        <div class="flex flex-col items-center bg-white p-3 rounded-xl border border-slate-200 shadow-2xs hover:border-sky-300 transition-colors">
+                            <img src="./foto_norma.jpg" alt="Normasari" class="w-16 h-16 rounded-full object-cover border-2 border-sky-400 mb-1.5" onerror="this.src='https://ui-avatars.com/api/?name=Normasari&background=2563eb&color=fff'">
                             <span class="text-[11px] font-semibold text-slate-800">Normasari, S.Psi</span>
                         </div>
-                        <div class="flex flex-col items-center bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs col-span-2 sm:col-span-1">
-                            <img src="./foto_anita.jpg" alt="Anita Eka Handayani" class="w-16 h-16 rounded-full object-cover border-2 border-blue-400 mb-1.5" onerror="this.src='https://ui-avatars.com/api/?name=Anita+Eka&background=2563eb&color=fff'">
+                        <div class="flex flex-col items-center bg-white p-3 rounded-xl border border-slate-200 shadow-2xs hover:border-sky-300 transition-colors col-span-2 sm:col-span-1">
+                            <img src="./foto_anita.jpg" alt="Anita Eka Handayani" class="w-16 h-16 rounded-full object-cover border-2 border-sky-400 mb-1.5" onerror="this.src='https://ui-avatars.com/api/?name=Anita+Eka&background=2563eb&color=fff'">
                             <span class="text-[11px] font-semibold text-slate-800 leading-tight">Anita Eka H, S.Pd</span>
                         </div>
                     </div>
@@ -647,27 +899,27 @@
             </div>
 
             <!-- Motivasi Dinamis -->
-            <div class="mt-4 p-3 bg-blue-50/80 border border-blue-200 rounded-xl relative z-10 text-center">
-                <i class="fas fa-quote-left text-blue-300 text-xs absolute top-2 left-2.5"></i>
-                <p id="motivationalQuote" class="text-xs font-semibold text-slate-700 italic px-5 relative z-10">...</p>
-                <i class="fas fa-quote-right text-blue-300 text-xs absolute bottom-2 right-2.5"></i>
+            <div class="mt-4 p-3 bg-sky-50/80 border border-sky-200 rounded-2xl relative z-10 text-center">
+                <i class="fas fa-quote-left text-sky-400 text-xs absolute top-2.5 left-3"></i>
+                <p id="motivationalQuote" class="text-xs font-semibold text-slate-700 italic px-6 relative z-10">...</p>
+                <i class="fas fa-quote-right text-sky-400 text-xs absolute bottom-2.5 right-3"></i>
             </div>
         </div>
     </div>
 
-    <!-- JAVASCRIPT: LOGIKA DAFTAR HADIR, HISTORY & POP UP -->
+    <!-- ======================================================== -->
+    <!-- JAVASCRIPT: LOGIKA DAFTAR HADIR, INTERAKSI & ANIMASI     -->
+    <!-- ======================================================== -->
     <script>
         const STORAGE_KEY_VISITORS = 'slbn2_kurikulum_visitors';
         const STORAGE_KEY_CURRENT_USER = 'slbn2_current_visitor';
 
-        // Sample data awal jika storage masih kosong
         const defaultVisitors = [
             { nama: "Mohammad Trihatmodjo, S.Pd", instansi: "Tim Kurikulum SLBN 2", waktu: "27/11/2026, 08:30" },
             { nama: "Hening Pradiarti, S.Pd", instansi: "Waka Kurikulum", waktu: "27/11/2026, 08:45" },
             { nama: "Eko Budiyanto, M.Pd", instansi: "Kepala Sekolah", waktu: "27/11/2026, 09:00" }
         ];
 
-        // Quotes
         const quotes = [
             "Pendidikan adalah senjata paling ampuh yang dapat kamu gunakan untuk mengubah dunia.",
             "Keberhasilan bukanlah milik mereka yang pintar, tapi milik mereka yang senantiasa berusaha.",
@@ -707,7 +959,6 @@
                 waktu: waktuFormatted
             };
 
-            // Tambahkan di paling atas
             list.unshift(newVisitor);
             localStorage.setItem(STORAGE_KEY_VISITORS, JSON.stringify(list));
             localStorage.setItem(STORAGE_KEY_CURRENT_USER, JSON.stringify(newVisitor));
@@ -719,13 +970,24 @@
             updateVisitorBadge();
             
             if (!currentUser) {
-                // Tampilkan popup wajib isi kehadiran
                 openDaftarHadirModal();
             } else {
                 try {
                     const user = JSON.parse(currentUser);
-                    document.getElementById('navUserName').innerText = user.nama.split(' ')[0];
+                    const nameEl = document.getElementById('navUserName');
+                    if (nameEl) nameEl.innerText = user.nama.split(' ')[0];
                 } catch(e) {}
+            }
+        }
+
+        function triggerConfettiReward() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 85,
+                    spread: 75,
+                    origin: { y: 0.6 },
+                    colors: ['#0ea5e9', '#facc15', '#10b981', '#fb7185', '#8b5cf6']
+                });
             }
         }
 
@@ -742,8 +1004,11 @@
             const visitor = saveVisitor(nama, instansi);
             updateVisitorBadge();
             closeDaftarHadirModal();
+            triggerConfettiReward();
 
-            // Sapa pengunjung
+            const nameEl = document.getElementById('navUserName');
+            if (nameEl) nameEl.innerText = visitor.nama.split(' ')[0];
+
             alert(`Terima kasih Bapak/Ibu ${nama}.\nSelamat datang di Portal Kurikulum SLB Negeri 2 Pemalang!`);
         }
 
@@ -751,7 +1016,7 @@
             const list = getVisitors();
             const countEl = document.getElementById('navVisitorCount');
             const totalEl = document.getElementById('totalPengunjungCount');
-            if (countEl) countEl.innerText = `${list.length} Pengunjung`;
+            if (countEl) countEl.innerText = `${list.length} Hadir`;
             if (totalEl) totalEl.innerText = `${list.length} Orang`;
         }
 
@@ -778,20 +1043,20 @@
             const container = document.getElementById('historyList');
             container.innerHTML = '';
 
-            list.forEach((item, index) => {
+            list.forEach((item) => {
                 const el = document.createElement('div');
-                el.className = 'flex items-center justify-between p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-left';
+                el.className = 'flex items-center justify-between p-3 bg-slate-50 border border-slate-200 rounded-2xl text-left hover:border-sky-300 transition-colors';
                 el.innerHTML = `
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-500 to-blue-600 text-white flex items-center justify-center font-display font-bold text-xs shrink-0 shadow-xs">
                             ${item.nama.charAt(0).toUpperCase()}
                         </div>
                         <div>
                             <p class="text-xs font-bold text-slate-800 leading-tight">${item.nama}</p>
-                            <p class="text-[10px] text-slate-500">${item.instansi || 'Pengunjung'}</p>
+                            <p class="text-[10px] text-slate-500 mt-0.5">${item.instansi || 'Pengunjung'}</p>
                         </div>
                     </div>
-                    <span class="text-[9px] text-slate-400 font-mono bg-white px-2 py-0.5 rounded border border-slate-200 shrink-0">
+                    <span class="text-[9px] text-sky-700 font-mono-code bg-white px-2.5 py-1 rounded-lg border border-slate-200 shrink-0">
                         ${item.waktu}
                     </span>
                 `;
@@ -823,29 +1088,38 @@
             const modalContent = document.getElementById('modalContent');
             const quoteEl = document.getElementById('motivationalQuote');
             
-            // Set random quote
             const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
             quoteEl.innerText = `"${randomQuote}"`;
 
-            // Show modal
             modal.classList.remove('opacity-0', 'pointer-events-none');
             modalContent.classList.remove('scale-95');
             modalContent.classList.add('scale-100');
             document.body.style.overflow = 'hidden';
+            
+            triggerConfettiReward();
         }
 
         function closeTimKurikulum() {
             const modal = document.getElementById('modalTimKurikulum');
             const modalContent = document.getElementById('modalContent');
             
-            // Hide modal
             modal.classList.add('opacity-0', 'pointer-events-none');
             modalContent.classList.remove('scale-100');
             modalContent.classList.add('scale-95');
             document.body.style.overflow = '';
         }
 
-        // Jalankan pemeriksaan daftar hadir saat halaman dimuat
+        // Interactive spotlight mouse follower on cards
+        document.addEventListener('mousemove', (e) => {
+            document.querySelectorAll('.joy-card').forEach((card) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
         window.addEventListener('DOMContentLoaded', () => {
             checkAttendance();
         });
