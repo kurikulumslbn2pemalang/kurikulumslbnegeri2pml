@@ -388,13 +388,16 @@
                         <img src="./header-slbn2.jpg" 
                              alt="Guru dan Siswa SLB Negeri 2 Pemalang" 
                              class="w-full h-full object-cover object-[50%_46%] transition-transform duration-700 group-hover:scale-105 relative z-10"
-                             onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='file:///C:/Users/SLB_2%20-%20ACER%2001/.gemini/antigravity/brain/9cf44acb-d501-4d26-8964-e2b2f7f29893/.user_uploaded/media_1795831466943_2def0994.jpg';}else{this.style.display='none';}">
+                             onerror="handleImageFallback(this)">
                         
-                        <!-- Fallback Info if image file is not yet in folder -->
-                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-slate-500 z-0">
-                            <i class="fas fa-image text-3xl text-sky-400 mb-2"></i>
-                            <p class="text-xs font-bold text-slate-700">Foto Header Belum Tersedia</p>
-                            <p class="text-[11px] text-slate-500 mt-1">Simpan foto di folder project dengan nama <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-mono-code text-sky-700">header-slbn2.jpg</code></p>
+                        <!-- Fallback Info if image file is not found -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-slate-600 z-0 bg-sky-50">
+                            <i class="fas fa-image text-3xl text-sky-500 mb-2 animate-bounce"></i>
+                            <p class="text-xs font-bold text-slate-800">Menghubungkan Foto Header...</p>
+                            <p class="text-[11px] text-slate-500 mt-1 max-w-xs leading-normal">
+                                Pastikan file foto sudah ter-upload di GitHub dengan nama:
+                                <br><span class="inline-block mt-1 bg-white px-2 py-0.5 rounded border border-slate-300 font-mono-code text-sky-700 font-bold">header-slbn2.jpg</span>
+                            </p>
                         </div>
                         
                         <!-- Subtle Bottom Vignette for Badge Readability -->
@@ -1119,6 +1122,34 @@
                 card.style.setProperty('--mouse-y', `${y}px`);
             });
         });
+
+        // Sistem Multi-Fallback Otomatis untuk Gambar Header di GitHub
+        function handleImageFallback(img) {
+            // Daftar kemungkinan nama file yang diunggah pengguna ke repository GitHub
+            const candidates = [
+                'header-slbn2.jpg',
+                'header-slbn2.jpeg',
+                'header-slbn2.png',
+                'header-slbn2.JPG',
+                'header-slbn2.JPEG',
+                'header-slbn2.PNG',
+                'header.jpg',
+                'header.jpeg',
+                'header.png',
+                'header.JPG',
+                'header-anak.jpg',
+                'header-anak.jpeg',
+                'header-anak.png'
+            ];
+
+            let attemptIndex = parseInt(img.dataset.attempt || '0', 10);
+            if (attemptIndex < candidates.length) {
+                img.dataset.attempt = attemptIndex + 1;
+                img.src = candidates[attemptIndex];
+            } else {
+                img.style.display = 'none';
+            }
+        }
 
         window.addEventListener('DOMContentLoaded', () => {
             checkAttendance();
