@@ -28,7 +28,7 @@
 
         body { 
             font-family: var(--font-body); 
-            background: linear-gradient(165deg, #f0f9ff 0%, #ffffff 42%, #fefce8 78%, #ecfeff 100%);
+            background: #f8fafc;
             color: #1e293b;
             min-height: 100vh;
             -webkit-tap-highlight-color: transparent;
@@ -38,13 +38,9 @@
         .font-display { font-family: var(--font-display); }
         .font-mono-code { font-family: var(--font-mono); }
 
-        /* Playful Pastel Floating Blobs */
+        /* Clean Subtle Background */
         .pastel-bg {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
+            display: none;
         }
 
         .pastel-blob {
@@ -225,50 +221,119 @@
     <!-- DOT PATTERN OVERLAY -->
     <div class="fixed inset-0 dot-pattern pointer-events-none z-0"></div>
 
+
+
     <!-- ========================================== -->
-    <!-- HEADER NAVBAR: CERIA, BERSIH & PROFESIONAL -->
+    <!-- HEADER BRAND & SEARCH (WHITE)              -->
     <!-- ========================================== -->
-    <header class="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-xl border-b border-sky-100 shadow-sm shadow-sky-900/5">
-        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2">
-            
+    <header class="sticky top-0 z-40 w-full bg-white border-b border-slate-200 shadow-xs">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
             <!-- School Brand Identity -->
-            <div class="flex items-center space-x-2.5 sm:space-x-3.5 min-w-0 group cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-                <div class="relative w-10 h-10 sm:w-12 sm:h-12 rounded-2xl p-0.5 bg-gradient-to-tr from-sky-500 via-amber-400 to-emerald-400 shadow-md shadow-sky-500/20 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3 flex items-center justify-center shrink-0">
-                    <img src="./logo.png" alt="Logo SLBN 2 Pemalang" class="w-full h-full object-contain rounded-[14px] bg-white p-1">
-                    <span class="absolute -bottom-1 -right-1 w-3 h-3 sm:w-3.5 sm:h-3.5 bg-emerald-500 border-2 border-white rounded-full animate-pulse"></span>
-                </div>
+            <div class="flex items-center space-x-3 min-w-0 group cursor-pointer w-full sm:w-auto" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <img src="./logo.png" alt="Logo SLBN 2 Pemalang" class="w-11 h-11 sm:w-12 sm:h-12 object-contain shrink-0">
                 <div class="min-w-0">
                     <div class="flex items-center gap-2">
-                        <h1 class="font-display font-bold text-xs sm:text-base text-slate-900 tracking-wide uppercase leading-tight truncate">
+                        <h1 class="font-display font-bold text-sm sm:text-lg text-[#0f3562] tracking-wide uppercase leading-tight truncate">
                             SLB NEGERI 2 PEMALANG
                         </h1>
                         <span class="hidden sm:inline-block text-[9px] font-bold px-2 py-0.5 bg-slate-100 text-slate-600 border border-slate-200 rounded-full uppercase shrink-0">Unofficial</span>
                     </div>
-                    <p class="text-[10px] sm:text-xs text-sky-600 font-semibold flex items-center gap-1.5 mt-0.5 truncate">
-                        <i class="fas fa-shapes text-[10px] text-amber-500 shrink-0"></i>
-                        <span class="truncate">Portal Data Kurikulum Terpadu</span>
+                    <p class="text-[10px] sm:text-xs text-slate-500 font-semibold tracking-wider uppercase truncate">
+                        PORTAL DATA KURIKULUM TERPADU &bull; RAMAH ANAK &amp; INKLUSIF
                     </p>
                 </div>
             </div>
 
-            <!-- Header Quick Actions & User Status -->
-            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-                <!-- Guestbook / Buku Tamu Button -->
-                <button onclick="openHistoryModal()" 
-                        class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 bg-amber-50 hover:bg-amber-100 border border-amber-200 hover:border-amber-300 rounded-full text-[11px] sm:text-xs text-amber-800 font-bold transition-all duration-300 cursor-pointer shadow-xs hover:shadow-sm active:scale-95 whitespace-nowrap">
-                    <i class="fas fa-address-book text-amber-500"></i>
-                    <span id="navVisitorCount" class="font-mono-code text-[10px] sm:text-[11px]">Buku Tamu</span>
-                </button>
-
-                <!-- Current User Badge -->
-                <div id="userBadge" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 bg-sky-50 border border-sky-200 rounded-full text-xs text-sky-900 font-semibold shadow-xs">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span class="text-slate-500">Halo,</span>
-                    <span id="navUserName" class="font-bold text-sky-700">Pengunjung</span>
+            <!-- Search Bar -->
+            <div class="w-full sm:w-80 flex items-center">
+                <div class="flex w-full rounded-lg overflow-hidden border border-slate-300 focus-within:border-[#164479] focus-within:ring-2 focus-within:ring-[#164479]/15 bg-white">
+                    <input type="text" id="quickSearchInput" placeholder="Cari informasi kurikulum..." 
+                           oninput="filterCatalogCards(this.value)"
+                           class="w-full px-3.5 py-2 text-xs sm:text-sm text-slate-700 placeholder-slate-400 focus:outline-none">
+                    <button type="button" onclick="document.getElementById('katalog').scrollIntoView({behavior: 'smooth'})"
+                            class="bg-[#164479] hover:bg-[#0f3562] text-white px-4 py-2 transition-colors cursor-pointer flex items-center justify-center">
+                        <i class="fas fa-search text-xs sm:text-sm"></i>
+                    </button>
                 </div>
             </div>
-
         </div>
+
+        <!-- ========================================== -->
+        <!-- MAIN NAVIGATION BAR (NAVY + YELLOW ACTIVE) -->
+        <!-- ========================================== -->
+        <nav class="bg-[#164479] text-white relative z-50">
+            <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center gap-1 text-xs sm:text-sm font-semibold">
+                <button type="button" onclick="switchPage('beranda')" data-nav="beranda" class="nav-tab bg-[#f5b932] text-[#0f3562] font-bold px-4 py-3 shrink-0 transition-colors cursor-pointer">
+                    Beranda
+                </button>
+
+                <!-- Dropdown: Administrasi -->
+                <div class="relative group">
+                    <button type="button" class="px-4 py-3 hover:bg-white/10 text-white/95 hover:text-white shrink-0 transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                        <span>Administrasi</span>
+                        <i class="fas fa-chevron-down text-[10px] opacity-80"></i>
+                    </button>
+                    <div class="hidden group-hover:block absolute left-0 top-full w-64 bg-white text-slate-800 rounded-b-xl shadow-xl border border-slate-200 py-1.5 z-50">
+                        <a href="https://kurikulumslbn2pemalang.github.io/administrasikelasdigital/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold hover:bg-sky-50 hover:text-[#164479] transition-colors">
+                            <i class="fas fa-laptop-code text-sky-600 w-4 text-center"></i>
+                            <span>Administrasi Kelas dan E Rapor SLB</span>
+                        </a>
+                        <a href="https://kurikulumslbn2pml.ai.studio/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold hover:bg-sky-50 hover:text-[#164479] transition-colors">
+                            <i class="fas fa-wand-magic-sparkles text-amber-500 w-4 text-center"></i>
+                            <span>Administrasi Generate AI</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1kWzv7YWSLIoq5mlo_kW8TkiurIiGFcOW?usp=sharing" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold hover:bg-sky-50 hover:text-[#164479] transition-colors">
+                            <i class="fas fa-folder-open text-violet-600 w-4 text-center"></i>
+                            <span>Dokumen Administrasi 2026/2027</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Dropdown: Perangkat Ajar -->
+                <div class="relative group">
+                    <button type="button" class="px-4 py-3 hover:bg-white/10 text-white/95 hover:text-white shrink-0 transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                        <span>Perangkat Ajar</span>
+                        <i class="fas fa-chevron-down text-[10px] opacity-80"></i>
+                    </button>
+                    <div class="hidden group-hover:block absolute left-0 top-full w-60 bg-white text-slate-800 rounded-b-xl shadow-xl border border-slate-200 py-1.5 z-50">
+                        <a href="https://guruinovatif-my.sharepoint.com/:f:/p/mohammadtrihatmodjo/IgCp1poBYqWNQKMOXymCSkKNAQm5UFxSaw__BDNpZKJ3JGo" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold hover:bg-sky-50 hover:text-[#164479] transition-colors">
+                            <i class="fas fa-cloud-upload-alt text-blue-600 w-4 text-center"></i>
+                            <span>Upload RPP / Modul Ajar</span>
+                        </a>
+                        <a href="https://guruinovatif-my.sharepoint.com/:f:/p/mohammadtrihatmodjo/IgBNKFkwpZMAQ5rmCuasVA6cATBSrfFmh_YCU_k6H2avD9A" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold hover:bg-sky-50 hover:text-[#164479] transition-colors">
+                            <i class="fas fa-file-signature text-teal-600 w-4 text-center"></i>
+                            <span>Upload Dokumen ATP</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Dropdown: Evaluasi & Akreditasi -->
+                <div class="relative group">
+                    <button type="button" class="px-4 py-3 hover:bg-white/10 text-white/95 hover:text-white shrink-0 transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                        <span>Evaluasi &amp; Akreditasi</span>
+                        <i class="fas fa-chevron-down text-[10px] opacity-80"></i>
+                    </button>
+                    <div class="hidden group-hover:block absolute left-0 top-full w-60 bg-white text-slate-800 rounded-b-xl shadow-xl border border-slate-200 py-1.5 z-50">
+                        <a href="https://guruinovatif-my.sharepoint.com/:f:/p/mohammadtrihatmodjo/IgBYwS2WgaSYSLG03MPfijmRAUmPJh6Pcmp2KmFVvcC2A_U?e=z6OPla" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold hover:bg-sky-50 hover:text-[#164479] transition-colors">
+                            <i class="fas fa-file-alt text-rose-600 w-4 text-center"></i>
+                            <span>Dokumen Soal Kurikulum</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1D95Ysqfx7pxsX_8vR-LFF5b0YUl87kxO?usp=sharing" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold hover:bg-sky-50 hover:text-[#164479] transition-colors">
+                            <i class="fas fa-award text-emerald-600 w-4 text-center"></i>
+                            <span>Data Akreditasi 2026</span>
+                        </a>
+                    </div>
+                </div>
+
+                <button type="button" onclick="switchPage('tim-kurikulum')" data-nav="tim-kurikulum" class="nav-tab px-4 py-3 hover:bg-white/10 text-white/95 hover:text-white shrink-0 transition-colors cursor-pointer">
+                    Tim Kurikulum
+                </button>
+
+                <button type="button" onclick="switchPage('buku-tamu')" data-nav="buku-tamu" class="nav-tab px-4 py-3 hover:bg-white/10 text-white/95 hover:text-white shrink-0 transition-colors cursor-pointer">
+                    Buku Tamu
+                </button>
+            </div>
+        </nav>
     </header>
 
     <!-- ========================================== -->
@@ -295,12 +360,12 @@
                             <span class="bg-amber-300 text-slate-950 font-bold text-[9px] px-2 py-0.5 rounded-full uppercase">MPLS 2026</span>
                             Masa Pengenalan Lingkungan Sekolah berlangsung serentak pada 13 hingga 17 Juli 2026
                         </span>
-                        <span class="text-amber-300 font-bold">•</span>
+                        <span class="text-amber-300 font-bold">â€¢</span>
                         <span class="flex items-center gap-2">
                             <span class="bg-white/20 border border-white/30 text-white font-bold text-[9px] px-2 py-0.5 rounded-full uppercase">Kokurikuler</span>
                             Kegiatan berlangsung pada 15 September 2026 - 25 September 2026.
                         </span>
-                        <span class="text-amber-300 font-bold">•</span>
+                        <span class="text-amber-300 font-bold">â€¢</span>
                         <span class="flex items-center gap-2">
                             <span class="bg-emerald-300 text-slate-950 font-bold text-[9px] px-2 py-0.5 rounded-full uppercase">Workshop BPMPTP</span>
                             Peningkatan kemampuan Guru dan Tenaga Kependidikan pada bidang IT 8 Juni dan 9 Juni 2026
@@ -313,12 +378,12 @@
                             <span class="bg-amber-300 text-slate-950 font-bold text-[9px] px-2 py-0.5 rounded-full uppercase">MPLS 2026</span>
                             Masa Pengenalan Lingkungan Sekolah berlangsung serentak pada 13 hingga 17 Juli 2026
                         </span>
-                        <span class="text-amber-300 font-bold">•</span>
+                        <span class="text-amber-300 font-bold">â€¢</span>
                         <span class="flex items-center gap-2">
                             <span class="bg-white/20 border border-white/30 text-white font-bold text-[9px] px-2 py-0.5 rounded-full uppercase">Kokurikuler</span>
                             Kognitif: (Coming Soon) perangkat materi baru.
                         </span>
-                        <span class="text-amber-300 font-bold">•</span>
+                        <span class="text-amber-300 font-bold">â€¢</span>
                         <span class="flex items-center gap-2">
                             <span class="bg-rose-300 text-slate-950 font-bold text-[9px] px-2 py-0.5 rounded-full uppercase">Bakat Minat</span>
                             Inklusi diselenggarakan setiap hari Jum'at Minggu Ke-3.
@@ -332,344 +397,236 @@
     <!-- ========================================== -->
     <!-- MAIN INTERFACE DASHBOARD                   -->
     <!-- ========================================== -->
-    <main class="relative z-10 max-w-6xl w-full mx-auto px-4 py-7 sm:py-9 sm:px-6 flex-1 space-y-8">
+    <main id="page-beranda" class="relative z-10 max-w-6xl w-full mx-auto px-4 pt-3 pb-6 sm:pt-4 sm:pb-8 sm:px-6 flex-1 space-y-6">
         
-        <!-- HERO BANNER WITH UPLOADED SLBN 2 PEMALANG PHOTO (FIT & PROPER) -->
-        <section class="relative bg-gradient-to-br from-sky-600 via-blue-600 to-teal-500 rounded-[2rem] shadow-2xl shadow-sky-900/15 border-4 border-white overflow-hidden animate-enter p-5 sm:p-8 lg:p-9">
-            
-            <!-- Playful Decorative Floating Shapes -->
-            <div class="absolute top-4 left-6 w-24 h-24 bg-amber-300/20 rounded-full blur-2xl pointer-events-none"></div>
-            <div class="absolute -bottom-10 left-1/3 w-36 h-36 bg-white/15 rounded-full blur-3xl pointer-events-none"></div>
+        <!-- HERO SECTION: CLEAN SCHOOL PORTAL SKIN -->
+        <section class="relative bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden animate-enter p-6 sm:p-10 lg:p-12">
+            <!-- Subtle Curved Background Accent -->
+            <div class="absolute inset-0 pointer-events-none opacity-40" style="background: radial-gradient(circle at 85% 20%, #e0f2fe 0%, transparent 50%), radial-gradient(circle at 10% 80%, #f1f5f9 0%, transparent 50%);"></div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center relative z-10">
-                
-                <!-- Left Column: Content & Navigation Intro -->
-                <div class="lg:col-span-6 flex flex-col justify-between text-white order-2 lg:order-1">
-                    <div class="space-y-3.5">
-                        <div class="inline-flex items-center gap-2 bg-white/20 border border-white/35 px-3.5 py-1 rounded-full text-[11px] text-white font-bold uppercase tracking-wider backdrop-blur-md shadow-xs">
-                            <span class="w-2 h-2 rounded-full bg-amber-300 animate-ping"></span>
-                            <span>Sistem Informasi Kurikulum &bull; 2026</span>
-                        </div>
-                        
-                        <h1 class="font-display text-3xl sm:text-4xl xl:text-5xl font-bold tracking-tight text-white uppercase leading-tight drop-shadow-xs">
-                            DATA <span class="text-amber-300">KURIKULUM</span>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                <!-- Left Column: Welcome & Features -->
+                <div class="lg:col-span-6 space-y-5 order-2 lg:order-1">
+                    <div>
+                        <p class="text-sm sm:text-base font-bold text-slate-700 mb-1">Selamat Datang di</p>
+                        <h1 class="font-display text-2xl sm:text-3xl xl:text-[36px] font-bold tracking-tight text-[#164479] leading-tight">
+                            Portal Kurikulum SLB Negeri 2
+                            <span class="relative inline-block px-2">
+                                <span class="relative z-10">Pemalang</span>
+                                <svg class="absolute -inset-1.5 w-[calc(100%+12px)] h-[calc(100%+10px)] text-[#f5b932] pointer-events-none" viewBox="0 0 200 65" fill="none" preserveAspectRatio="none">
+                                    <ellipse cx="100" cy="33" rx="94" ry="26" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" transform="rotate(-1.5 100 33)" />
+                                </svg>
+                            </span>
                         </h1>
-                        
-                        <p class="text-xs sm:text-sm md:text-base text-sky-50 leading-relaxed font-normal">
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3 max-w-xl">
                             Pusat navigasi terintegrasi perangkat ajar digital, instrumen AI cerdas, evaluasi kurikulum, dan akreditasi SLB Negeri 2 Pemalang yang ramah anak dan inklusif.
                         </p>
+                    </div>
 
-                        <!-- Feature Pills -->
-                        <div class="flex flex-wrap items-center gap-2 pt-1">
-                            <span class="text-[11px] px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white font-medium flex items-center gap-1.5 backdrop-blur-xs">
-                                <i class="fas fa-heart text-rose-300 text-xs"></i> Ramah Anak & Inklusif
+                    <!-- 2x2 Feature Grid -->
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-lg bg-[#1d63b8] text-white flex items-center justify-center text-sm shrink-0 shadow-xs">
+                                <i class="fas fa-users"></i>
                             </span>
-                            <span class="text-[11px] px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white font-medium flex items-center gap-1.5 backdrop-blur-xs">
-                                <i class="fas fa-sparkles text-amber-300 text-xs"></i> Terintegrasi AI Studio
+                            <span class="text-xs sm:text-sm font-semibold text-slate-700">Sekolah Ramah</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-lg bg-[#1d63b8] text-white flex items-center justify-center text-sm shrink-0 shadow-xs">
+                                <i class="fas fa-book-open"></i>
                             </span>
-                            <span class="text-[11px] px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white font-medium flex items-center gap-1.5 backdrop-blur-xs">
-                                <i class="fas fa-cloud-arrow-up text-emerald-300 text-xs"></i> Cloud Repository
+                            <span class="text-xs sm:text-sm font-semibold text-slate-700">Kurikulum Nasional</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-lg bg-[#1d63b8] text-white flex items-center justify-center text-sm shrink-0 shadow-xs">
+                                <i class="fas fa-heart"></i>
                             </span>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-700">Layanan Inklusif</span>
                         </div>
-                    </div>
-
-                    <!-- Status Pelayanan -->
-                    <div class="flex flex-wrap items-center justify-between gap-3 pt-5 mt-6 border-t border-white/20">
-                        <div class="inline-flex items-center gap-2 bg-emerald-400/20 border border-emerald-200/50 text-white px-3.5 py-1.5 rounded-full text-xs font-bold backdrop-blur-xs">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></span>
-                            Pelayanan Aktif
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Column: Framed Group Photo (Aspect 4:3 Fit & Proper, No Cropped Faces) -->
-                <div class="lg:col-span-6 order-1 lg:order-2">
-                    <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden border-4 border-white/90 shadow-2xl bg-gradient-to-br from-sky-100 to-amber-50 aspect-[4/3] group flex items-center justify-center">
-                        <img src="./header-slbn2.jpg" 
-                             alt="Guru dan Siswa SLB Negeri 2 Pemalang" 
-                             class="w-full h-full object-cover object-[50%_46%] transition-transform duration-700 group-hover:scale-105 relative z-10"
-                             onerror="handleImageFallback(this)">
-                        
-                        <!-- Fallback Info if image file is not found -->
-                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-slate-600 z-0 bg-sky-50">
-                            <i class="fas fa-image text-3xl text-sky-500 mb-2 animate-bounce"></i>
-                            <p class="text-xs font-bold text-slate-800">Menghubungkan Foto Header...</p>
-                            <p class="text-[11px] text-slate-500 mt-1 max-w-xs leading-normal">
-                                Pastikan file foto sudah ter-upload di GitHub dengan nama:
-                                <br><span class="inline-block mt-1 bg-white px-2 py-0.5 rounded border border-slate-300 font-mono-code text-sky-700 font-bold">header-slbn2.jpg</span>
-                            </p>
-                        </div>
-                        
-                        <!-- Subtle Bottom Vignette for Badge Readability -->
-                        <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-900/55 via-slate-900/15 to-transparent pointer-events-none"></div>
-
-                        <!-- Floating Joyful Badge on Photo -->
-                        <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 flex items-center justify-between gap-2 pointer-events-none">
-                            <div class="bg-white/95 backdrop-blur-md text-slate-800 px-3 py-1.5 rounded-2xl shadow-lg border border-white flex items-center gap-2 animate-float-gentle">
-                                <span class="w-6 h-6 rounded-full bg-amber-400 text-slate-900 flex items-center justify-center text-xs shrink-0">
-                                    <i class="fas fa-smile-beam"></i>
-                                </span>
-                                <div class="leading-tight">
-                                    <span class="block text-[10px] font-display font-bold text-sky-700 uppercase">Keluarga Besar SLBN 2 Pemalang</span>
-                                    <span class="block text-[9px] text-slate-500 font-semibold">Ceria, Inklusif &amp; Berprestasi</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- SECTION: KATALOG LAYANAN & BERKAS DIGITAL -->
-        <div class="space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-3.5 h-3.5 rounded-md bg-gradient-to-tr from-sky-500 to-amber-400 shadow-xs"></span>
-                    <h2 class="font-display font-bold text-base sm:text-lg text-slate-800 tracking-wide uppercase">
-                        Katalog Layanan & Berkas Digital
-                    </h2>
-                </div>
-                <span class="self-start sm:self-auto text-[11px] text-sky-700 font-mono-code font-bold uppercase tracking-wider bg-sky-100/80 px-3 py-1 rounded-full border border-sky-200">
-                    7 Menu Utama
-                </span>
-            </div>
-
-            <!-- GRID MENU (RESPONSIVE: 1 Kolom HP, 2 Kolom Tablet, 3 Kolom Layar Lebar) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4.5">
-                
-                <!-- 1. Administrasi Kelas Digital -->
-                <a href="https://kurikulumslbn2pemalang.github.io/administrasikelasdigital/" target="_blank" rel="noopener noreferrer"
-                   class="joy-card p-5 flex flex-col justify-between group animate-enter delay-1">
-                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-sky-400 to-blue-500"></div>
-                    <div>
-                        <div class="flex items-center justify-between mb-4 pt-1">
-                            <div class="w-12 h-12 rounded-2xl bg-sky-100 border border-sky-200 text-sky-600 flex items-center justify-center text-xl group-hover:scale-110 group-hover:rotate-3 group-hover:bg-sky-500 group-hover:text-white transition-all duration-300 shadow-xs">
-                                <i class="fas fa-laptop-code"></i>
-                            </div>
-                            <span class="text-[10px] font-bold text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full uppercase">Digital</span>
-                        </div>
-                        <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 uppercase group-hover:text-sky-600 transition-colors leading-snug">
-                            Administrasi Kelas Digital
-                        </h3>
-                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                            Platform pembelajaran digital dan pengelolaan kelas online.
-                        </p>
-                    </div>
-                    <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-sky-600 group-hover:text-sky-700 font-bold">
-                        <span>Buka Platform</span>
-                        <div class="w-7 h-7 rounded-full bg-sky-50 group-hover:bg-sky-100 flex items-center justify-center transition-colors">
-                            <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- 2. Administrasi Generate AI -->
-                <a href="https://kurikulumslbn2pml.ai.studio/" target="_blank" rel="noopener noreferrer"
-                   class="joy-card p-5 flex flex-col justify-between group animate-enter delay-2">
-                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 to-orange-400"></div>
-                    <div>
-                        <div class="flex items-center justify-between mb-4 pt-1">
-                            <div class="w-12 h-12 rounded-2xl bg-amber-100 border border-amber-200 text-amber-600 flex items-center justify-center text-xl group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-amber-500 group-hover:text-white transition-all duration-300 shadow-xs">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-lg bg-[#1d63b8] text-white flex items-center justify-center text-sm shrink-0 shadow-xs">
                                 <i class="fas fa-robot"></i>
-                            </div>
-                            <span class="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full uppercase">AI Assistant</span>
-                        </div>
-                        <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 uppercase group-hover:text-amber-600 transition-colors leading-snug">
-                            Administrasi Generate AI
-                        </h3>
-                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                            Asisten AI cerdas untuk merancang administrasi & perangkat ajar.
-                        </p>
-                    </div>
-                    <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-amber-600 group-hover:text-amber-700 font-bold">
-                        <span>Akses Studio AI</span>
-                        <div class="w-7 h-7 rounded-full bg-amber-50 group-hover:bg-amber-100 flex items-center justify-center transition-colors">
-                            <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                            </span>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-700">Terintegrasi AI</span>
                         </div>
                     </div>
-                </a>
-
-                <!-- 3. Upload RPP / Modul Ajar -->
-                <a href="https://guruinovatif-my.sharepoint.com/:f:/p/mohammadtrihatmodjo/IgCp1poBYqWNQKMOXymCSkKNAQm5UFxSaw__BDNpZKJ3JGo" target="_blank" rel="noopener noreferrer"
-                   class="joy-card p-5 flex flex-col justify-between group animate-enter delay-3">
-                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-500"></div>
-                    <div>
-                        <div class="flex items-center justify-between mb-4 pt-1">
-                            <div class="w-12 h-12 rounded-2xl bg-blue-100 border border-blue-200 text-blue-600 flex items-center justify-center text-xl group-hover:scale-110 group-hover:rotate-3 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-xs">
-                                <i class="fas fa-cloud-arrow-up"></i>
-                            </div>
-                            <span class="text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full uppercase">Cloud</span>
-                        </div>
-                        <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 uppercase group-hover:text-blue-600 transition-colors leading-snug">
-                            Upload RPP / Modul Ajar
-                        </h3>
-                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                            Administrasi perangkat mengajar guru SLB Negeri 2 Pemalang.
-                        </p>
-                    </div>
-                    <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-blue-600 group-hover:text-blue-700 font-bold">
-                        <span>Unggah Dokumen</span>
-                        <div class="w-7 h-7 rounded-full bg-blue-50 group-hover:bg-blue-100 flex items-center justify-center transition-colors">
-                            <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- 4. Upload Dokumen ATP -->
-                <a href="https://guruinovatif-my.sharepoint.com/:f:/p/mohammadtrihatmodjo/IgBNKFkwpZMAQ5rmCuasVA6cATBSrfFmh_YCU_k6H2avD9A" target="_blank" rel="noopener noreferrer"
-                   class="joy-card p-5 flex flex-col justify-between group animate-enter delay-4">
-                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 to-cyan-500"></div>
-                    <div>
-                        <div class="flex items-center justify-between mb-4 pt-1">
-                            <div class="w-12 h-12 rounded-2xl bg-teal-100 border border-teal-200 text-teal-600 flex items-center justify-center text-xl group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-teal-500 group-hover:text-white transition-all duration-300 shadow-xs">
-                                <i class="fas fa-folder-tree"></i>
-                            </div>
-                            <span class="text-[10px] font-bold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full uppercase">Fase Belajar</span>
-                        </div>
-                        <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 uppercase group-hover:text-teal-600 transition-colors leading-snug">
-                            Upload Dokumen ATP
-                        </h3>
-                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                            Alur Tujuan Pembelajaran per Fase (SDLB, SMPLB, SMALB).
-                        </p>
-                    </div>
-                    <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-teal-600 group-hover:text-teal-700 font-bold">
-                        <span>Unggah ATP</span>
-                        <div class="w-7 h-7 rounded-full bg-teal-50 group-hover:bg-teal-100 flex items-center justify-center transition-colors">
-                            <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- 5. Dokumen Administrasi Kelas 2026/2027 -->
-                <a href="https://drive.google.com/drive/folders/1kWzv7YWSLIoq5mlo_kW8TkiurIiGFcOW?usp=sharing" target="_blank" rel="noopener noreferrer"
-                   class="joy-card p-5 flex flex-col justify-between group animate-enter delay-5">
-                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-violet-500 to-purple-500"></div>
-                    <div>
-                        <div class="flex items-center justify-between mb-4 pt-1">
-                            <div class="w-12 h-12 rounded-2xl bg-violet-100 border border-violet-200 text-violet-600 flex items-center justify-center text-xl group-hover:scale-110 group-hover:rotate-3 group-hover:bg-violet-600 group-hover:text-white transition-all duration-300 shadow-xs">
-                                <i class="fas fa-box-archive"></i>
-                            </div>
-                            <span class="text-[10px] font-bold text-violet-700 bg-violet-50 border border-violet-200 px-2.5 py-0.5 rounded-full uppercase">Arsip</span>
-                        </div>
-                        <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 uppercase group-hover:text-violet-600 transition-colors leading-snug">
-                            Dokumen Administrasi Kelas 2026/2027
-                        </h3>
-                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                            Kumpulan berkas digital & template administrasi kelas terkini.
-                        </p>
-                    </div>
-                    <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-violet-600 group-hover:text-violet-700 font-bold">
-                        <span>Buka Arsip Google Drive</span>
-                        <div class="w-7 h-7 rounded-full bg-violet-50 group-hover:bg-violet-100 flex items-center justify-center transition-colors">
-                            <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- 6. Data Akreditasi 2026 -->
-                <a href="https://drive.google.com/drive/folders/1D95Ysqfx7pxsX_8vR-LFF5b0YUl87kxO?usp=sharing" target="_blank" rel="noopener noreferrer"
-                   class="joy-card p-5 flex flex-col justify-between group animate-enter delay-6">
-                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 to-green-500"></div>
-                    <div>
-                        <div class="flex items-center justify-between mb-4 pt-1">
-                            <div class="w-12 h-12 rounded-2xl bg-emerald-100 border border-emerald-200 text-emerald-600 flex items-center justify-center text-xl group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300 shadow-xs">
-                                <i class="fas fa-shield-halved"></i>
-                            </div>
-                            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full uppercase">Mutu</span>
-                        </div>
-                        <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 uppercase group-hover:text-emerald-600 transition-colors leading-snug">
-                            Data Akreditasi 2026
-                        </h3>
-                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                            Instrumen persiapan standarisasi mutu berkala sekolah.
-                        </p>
-                    </div>
-                    <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-emerald-600 group-hover:text-emerald-700 font-bold">
-                        <span>Buka Dokumen Akreditasi</span>
-                        <div class="w-7 h-7 rounded-full bg-emerald-50 group-hover:bg-emerald-100 flex items-center justify-center transition-colors">
-                            <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- 7. Dokumen Soal Kurikulum -->
-                <a href="https://guruinovatif-my.sharepoint.com/:f:/p/mohammadtrihatmodjo/IgBYwS2WgaSYSLG03MPfijmRAUmPJh6Pcmp2KmFVvcC2A_U?e=z6OPla" target="_blank" rel="noopener noreferrer"
-                   class="joy-card p-5 flex flex-col justify-between group sm:col-span-2 lg:col-span-1 animate-enter delay-7">
-                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-rose-400 to-orange-400"></div>
-                    <div>
-                        <div class="flex items-center justify-between mb-4 pt-1">
-                            <div class="w-12 h-12 rounded-2xl bg-rose-100 border border-rose-200 text-rose-500 flex items-center justify-center text-xl group-hover:scale-110 group-hover:rotate-3 group-hover:bg-rose-500 group-hover:text-white transition-all duration-300 shadow-xs">
-                                <i class="fas fa-file-signature"></i>
-                            </div>
-                            <span class="text-[10px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full uppercase">Evaluasi</span>
-                        </div>
-                        <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 uppercase group-hover:text-rose-600 transition-colors leading-snug">
-                            Dokumen Soal Kurikulum
-                        </h3>
-                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                            Koleksi bank soal, instrumen asesmen, dan kisi-kisi evaluasi.
-                        </p>
-                    </div>
-                    <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-rose-600 group-hover:text-rose-700 font-bold">
-                        <span>Akses Bank Soal</span>
-                        <div class="w-7 h-7 rounded-full bg-rose-50 group-hover:bg-rose-100 flex items-center justify-center transition-colors">
-                            <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
-                        </div>
-                    </div>
-                </a>
-
-            </div>
-        </div>
-
-        <!-- SECTION: TIM PENGEMBANG KURIKULUM (CERIA & ELEGAN) -->
-        <section class="mt-8 pt-2 animate-enter delay-7">
-            <div class="relative bg-gradient-to-r from-sky-700 via-blue-700 to-indigo-700 rounded-[2rem] p-6 sm:p-8 text-white shadow-xl shadow-blue-900/15 border-2 border-white/80 overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-6">
-                
-                <!-- Playful Glow Ornaments -->
-                <div class="absolute -right-10 -bottom-10 w-56 h-56 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="absolute left-1/4 -top-10 w-44 h-44 bg-sky-300/25 rounded-full blur-2xl pointer-events-none"></div>
-
-                <div class="relative z-10 space-y-2 text-center lg:text-left max-w-xl">
-                    <span class="inline-flex items-center gap-1.5 text-[10px] font-display font-bold tracking-widest uppercase text-slate-950 bg-amber-300 px-3 py-1 rounded-full shadow-xs">
-                        <i class="fas fa-users"></i> Struktur & Personalia
-                    </span>
-                    <h3 class="font-display text-xl sm:text-2xl font-bold uppercase mt-1 text-white">
-                        Tim Pengembang Kurikulum
-                    </h3>
-                    <p class="text-xs sm:text-sm text-sky-100 leading-relaxed">
-                        Kenali struktur kepemimpinan, waka kurikulum, dan jajaran tim pengembang kurikulum SLB Negeri 2 Pemalang.
-                    </p>
                 </div>
 
-                <!-- Avatar Stack & Button -->
-                <div class="relative z-10 flex flex-col sm:flex-row items-center gap-4 w-full lg:w-auto justify-center">
-                    <div class="flex -space-x-3 overflow-hidden p-1">
-                        <img class="inline-block h-11 w-11 rounded-full ring-2 ring-amber-300 object-cover bg-white" src="./foto_eko.jpeg" alt="Kepala Sekolah" onerror="this.src='https://ui-avatars.com/api/?name=Eko+Budiyanto&background=1e40af&color=fff'">
-                        <img class="inline-block h-11 w-11 rounded-full ring-2 ring-white object-cover bg-white" src="./foto_hening.jpg" alt="Waka Kurikulum" onerror="this.src='https://ui-avatars.com/api/?name=Hening+Pradiarti&background=1e40af&color=fff'">
-                        <img class="inline-block h-11 w-11 rounded-full ring-2 ring-amber-300 object-cover bg-white" src="./foto_trihatmodjo.png" alt="Tim Kurikulum" onerror="this.src='https://ui-avatars.com/api/?name=Mohammad+Trihatmodjo&background=f59e0b&color=fff'">
-                        <div class="flex items-center justify-center h-11 w-11 rounded-full bg-white ring-2 ring-sky-200 text-xs font-bold text-sky-700 font-mono-code shadow-sm">
-                            +6
+                <!-- Right Column: Blended Auto-Playing Activity Slideshow -->
+                <div class="lg:col-span-6 order-1 lg:order-2">
+                    <div class="relative aspect-[4/3] group flex items-center justify-center overflow-hidden rounded-[2rem]" id="heroSlideshow">
+                        <img src="./kegiatan-erapor-1.jpg" data-title="Sosialisasi E-Rapor"
+                             alt="Sosialisasi E-Rapor SLBN 2 Pemalang"
+                             class="hero-slide absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-100 z-10"
+                             style="-webkit-mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 62%, transparent 100%);">
+                        <img src="./kegiatan-erapor-2.jpg" data-title="Sosialisasi E-Rapor"
+                             alt="Penyampaian Materi Sosialisasi E-Rapor"
+                             class="hero-slide absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-0 z-10"
+                             style="-webkit-mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 62%, transparent 100%);">
+                        <img src="./kegiatan-erapor-3.jpg" data-title="Sosialisasi E-Rapor"
+                             alt="Narasumber Sosialisasi E-Rapor"
+                             class="hero-slide absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-0 z-10"
+                             style="-webkit-mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 62%, transparent 100%);">
+                        <img src="./kegiatan-erapor-4.jpg" data-title="Sosialisasi E-Rapor"
+                             alt="Peserta Sosialisasi E-Rapor"
+                             class="hero-slide absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-0 z-10"
+                             style="-webkit-mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 62%, transparent 100%);">
+                        <img src="./kegiatan-erapor-5.jpg" data-title="Sosialisasi E-Rapor"
+                             alt="Pembawa Acara Sosialisasi E-Rapor"
+                             class="hero-slide absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-0 z-10"
+                             style="-webkit-mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 62%, transparent 100%);">
+                        <img src="./kegiatan-erapor-6.jpg" data-title="Sosialisasi E-Rapor"
+                             alt="Sambutan Sosialisasi E-Rapor"
+                             class="hero-slide absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-0 z-10"
+                             style="-webkit-mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 62%, transparent 100%);">
+
+                        <!-- Activity Caption Pill -->
+                        <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 z-30">
+                            <div class="bg-white/90 backdrop-blur-md text-slate-800 px-3.5 py-1.5 rounded-full shadow-sm border border-white/80 flex items-center gap-2">
+                                <span class="w-5 h-5 rounded-full bg-[#f5b932] text-[#0f3562] flex items-center justify-center text-[10px] shrink-0">
+                                    <i class="fas fa-camera"></i>
+                                </span>
+                                <span id="heroSlideTitle" class="text-[11px] font-display font-bold text-[#164479]">Sosialisasi E-Rapor</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 bg-white/85 backdrop-blur-md px-2.5 py-1.5 rounded-full shadow-sm">
+                                <button type="button" onclick="setHeroSlide(0)" class="hero-dot w-2 h-2 rounded-full bg-[#164479] transition-all cursor-pointer" aria-label="Slide 1"></button>
+                                <button type="button" onclick="setHeroSlide(1)" class="hero-dot w-2 h-2 rounded-full bg-slate-300 transition-all cursor-pointer" aria-label="Slide 2"></button>
+                                <button type="button" onclick="setHeroSlide(2)" class="hero-dot w-2 h-2 rounded-full bg-slate-300 transition-all cursor-pointer" aria-label="Slide 3"></button>
+                                <button type="button" onclick="setHeroSlide(3)" class="hero-dot w-2 h-2 rounded-full bg-slate-300 transition-all cursor-pointer" aria-label="Slide 4"></button>
+                                <button type="button" onclick="setHeroSlide(4)" class="hero-dot w-2 h-2 rounded-full bg-slate-300 transition-all cursor-pointer" aria-label="Slide 5"></button>
+                                <button type="button" onclick="setHeroSlide(5)" class="hero-dot w-2 h-2 rounded-full bg-slate-300 transition-all cursor-pointer" aria-label="Slide 6"></button>
+                            </div>
                         </div>
                     </div>
-
-                    <button onclick="openTimKurikulum()" 
-                            class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 hover:from-amber-200 hover:to-amber-400 text-slate-950 font-display font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-amber-500/25 transition-all duration-300 cursor-pointer group active:scale-95 hover:scale-103">
-                        <i class="fas fa-users-viewfinder text-sm"></i>
-                        <span class="text-xs uppercase tracking-wider">Buka Profil Tim</span>
-                        <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
-                    </button>
                 </div>
             </div>
+
         </section>
-
     </main>
 
     <!-- ========================================== -->
-    <!-- FOOTER RESMI: BERSIH, CERIA & PROFESIONAL  -->
+    <!-- HALAMAN: TIM KURIKULUM                     -->
     <!-- ========================================== -->
-    <footer class="relative z-10 bg-white/85 backdrop-blur-xl border-t border-sky-100 py-7 mt-10">
+    <section id="page-tim-kurikulum" class="hidden relative z-10 max-w-5xl w-full mx-auto px-4 py-8 flex-1 space-y-8">
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden p-6 sm:p-8 space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-[#164479] text-xs font-bold uppercase tracking-wider mb-2">Profil Tim Kurikulum</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#0f3562]">Kurikulum SLB Negeri 2 Pemalang</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                    Kurikulum SLB Negeri 2 Pemalang dirancang secara adaptif, inklusif, dan ramah anak untuk memenuhi kebutuhan belajar individual setiap peserta didik berkebutuhan khusus. Dengan dukungan perangkat ajar digital, asesmen berbasis kebutuhan, dan integrasi teknologi AI, tim kurikulum berkomitmen menghadirkan layanan pendidikan yang bermakna dan berprestasi.
+                </p>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden shadow-md border border-slate-200">
+                <img src="./tim-kurikulum.jpg" alt="Tim Kurikulum SLB Negeri 2 Pemalang" class="w-full h-auto object-cover">
+            </div>
+
+            <!-- Struktur Tim -->
+            <div class="space-y-6 pt-4">
+                <div class="text-center space-y-1">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold uppercase tracking-wider">Struktur Organisasi</span>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-[#0f3562]">Susunan Tim Pengembang Kurikulum</h3>
+                </div>
+
+                <!-- Level 1: Kepala Sekolah (Top Center) -->
+                <div class="flex flex-col items-center">
+                    <div class="w-full max-w-md p-5 rounded-3xl bg-gradient-to-r from-[#0f3562] via-[#164479] to-[#1d4ed8] text-white shadow-lg shadow-blue-900/15 border border-white/10 flex items-center gap-4 hover:-translate-y-0.5 transition-transform">
+                        <div class="w-14 h-14 rounded-2xl bg-[#f5b932] text-[#0f3562] flex items-center justify-center font-bold text-xl shadow-md shrink-0">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-white/15 text-amber-300 text-[10px] font-bold uppercase tracking-wider mb-1">Kepala Sekolah / Penanggung Jawab</span>
+                            <p class="font-display font-bold text-base sm:text-lg truncate">Eko Budiyanto, M.M.Pd</p>
+                        </div>
+                    </div>
+                    <div class="w-0.5 h-6 bg-gradient-to-b from-[#1d4ed8] to-sky-300"></div>
+                </div>
+
+                <!-- Level 2: Waka Kurikulum (Center) -->
+                <div class="flex flex-col items-center -mt-6">
+                    <div class="w-full max-w-md p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-sky-50 to-white border-2 border-sky-200 text-[#0f3562] shadow-md shadow-sky-900/5 flex items-center gap-4 hover:-translate-y-0.5 transition-transform">
+                        <div class="w-12 h-12 rounded-2xl bg-[#164479] text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[10px] font-bold uppercase tracking-wider mb-1">Waka Kurikulum</span>
+                            <p class="font-display font-bold text-base sm:text-lg truncate">Hening Pradiarti, S.Pd</p>
+                        </div>
+                    </div>
+                    <div class="w-0.5 h-6 bg-sky-200"></div>
+                    <div class="hidden sm:block w-3/4 h-0.5 bg-sky-200"></div>
+                </div>
+
+                <!-- Level 3: Anggota Tim (5 Cards Centered) -->
+                <div class="flex flex-wrap justify-center gap-3.5 -mt-2">
+                    <div class="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.65rem)] p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:shadow-md hover:border-sky-300 hover:-translate-y-0.5 transition-all flex items-center gap-3.5">
+                        <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">AM</span>
+                        <div class="min-w-0">
+                            <p class="font-bold text-sm text-slate-900 truncate">Amin Mustofa, S.Pd</p>
+                            <p class="text-[11px] font-medium text-sky-700">Anggota Tim Kurikulum</p>
+                        </div>
+                    </div>
+                    <div class="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.65rem)] p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:shadow-md hover:border-emerald-300 hover:-translate-y-0.5 transition-all flex items-center gap-3.5">
+                        <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">NS</span>
+                        <div class="min-w-0">
+                            <p class="font-bold text-sm text-slate-900 truncate">Normasari, S.Psi</p>
+                            <p class="text-[11px] font-medium text-emerald-700">Anggota Tim Kurikulum</p>
+                        </div>
+                    </div>
+                    <div class="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.65rem)] p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:shadow-md hover:border-amber-300 hover:-translate-y-0.5 transition-all flex items-center gap-3.5">
+                        <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">MT</span>
+                        <div class="min-w-0">
+                            <p class="font-bold text-sm text-slate-900 truncate">Mohammad Trihatmodjo, S.Pd</p>
+                            <p class="text-[11px] font-medium text-amber-700">Anggota Tim Kurikulum</p>
+                        </div>
+                    </div>
+                    <div class="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.65rem)] p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:shadow-md hover:border-violet-300 hover:-translate-y-0.5 transition-all flex items-center gap-3.5">
+                        <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">TN</span>
+                        <div class="min-w-0">
+                            <p class="font-bold text-sm text-slate-900 truncate">Tety Ningrum, S.Pd</p>
+                            <p class="text-[11px] font-medium text-violet-700">Anggota Tim Kurikulum</p>
+                        </div>
+                    </div>
+                    <div class="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.65rem)] p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:shadow-md hover:border-rose-300 hover:-translate-y-0.5 transition-all flex items-center gap-3.5">
+                        <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">YM</span>
+                        <div class="min-w-0">
+                            <p class="font-bold text-sm text-slate-900 truncate">Yeni Mardiasari, S.Pd</p>
+                            <p class="text-[11px] font-medium text-rose-700">Anggota Tim Kurikulum</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- HALAMAN: BUKU TAMU DIGITAL                 -->
+    <!-- ========================================== -->
+    <section id="page-buku-tamu" class="hidden relative z-10 max-w-4xl w-full mx-auto px-4 py-8 flex-1 space-y-6">
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-[#164479]">Buku Tamu Digital</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Catatan kehadiran pengunjung Portal Kurikulum SLB Negeri 2 Pemalang.</p>
+                </div>
+                <span id="totalCountBadge" class="self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-xs font-bold text-[#164479] font-mono-code">0 Pengunjung</span>
+            </div>
+
+            <!-- Form Isi Buku Tamu -->
+            <form id="guestbookForm" class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+                <input type="text" id="gbName" required placeholder="Nama Lengkap..." class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:outline-none focus:border-[#164479]">
+                <input type="text" id="gbRole" required placeholder="Jabatan / Instansi..." class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:outline-none focus:border-[#164479]">
+                <button type="submit" class="bg-[#164479] hover:bg-[#0f3562] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
+                    <i class="fas fa-plus-circle mr-1.5"></i> Catat Kehadiran
+                </button>
+            </form>
+
+            <!-- Daftar Pengunjung -->
+            <div id="guestList" class="mt-6 space-y-3"></div>
+        </div>
+    </section>
+
+    <footer class="relative z-10 bg-white border-t border-slate-200 py-6 mt-auto">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
             
             <div class="space-y-1">
@@ -780,45 +737,6 @@
     </div>
 
     <!-- ======================================================== -->
-    <!-- MODAL POP UP: RIWAYAT / HISTORY PENGUNJUNG               -->
-    <!-- ======================================================== -->
-    <div id="modalHistory" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 p-4">
-        <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="closeHistoryModal()"></div>
-        
-        <div class="relative bg-white border-2 border-amber-100 p-5 sm:p-7 rounded-3xl shadow-2xl max-w-lg w-full transform scale-95 transition-transform duration-300 overflow-hidden text-slate-800" id="modalHistoryContent">
-            
-            <button onclick="closeHistoryModal()" class="absolute top-4 right-4 w-8 h-8 bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 rounded-full flex items-center justify-center transition-colors cursor-pointer z-20">
-                <i class="fas fa-times text-xs"></i>
-            </button>
-
-            <div class="text-center mb-4 relative z-10">
-                <span class="text-[10px] font-display font-bold text-amber-700 uppercase tracking-widest bg-amber-50 border border-amber-200 px-3.5 py-1 rounded-full">
-                    Buku Tamu Digital
-                </span>
-                <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 uppercase tracking-wide mt-2">
-                    Riwayat Pengunjung
-                </h3>
-                <p class="text-xs text-slate-500">Daftar kehadiran pengunjung portal kurikulum</p>
-                <div class="w-12 h-1 bg-amber-400 mx-auto mt-2 rounded-full"></div>
-            </div>
-
-            <!-- List Pengunjung -->
-            <div id="historyList" class="space-y-2 max-h-[55vh] overflow-y-auto px-1 custom-scrollbar">
-                <!-- Data akan di-generate via JavaScript -->
-            </div>
-
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                <span>Total Hadir: <b id="totalPengunjungCount" class="text-sky-700 font-bold font-mono-code">0</b></span>
-                <button onclick="closeHistoryModal()" class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold cursor-pointer transition-colors">
-                    Tutup
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ======================================================== -->
-    <!-- MODAL POP UP: TIM KURIKULUM                              -->
-    <!-- ======================================================== -->
     <div id="modalTimKurikulum" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 p-4">
         <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="closeTimKurikulum()"></div>
         
@@ -913,6 +831,45 @@
     <!-- ======================================================== -->
     <!-- JAVASCRIPT: LOGIKA DAFTAR HADIR, INTERAKSI & ANIMASI     -->
     <!-- ======================================================== -->
+    <!-- ======================================================== -->
+    <!-- MODAL POP UP: RIWAYAT / HISTORY PENGUNJUNG               -->
+    <!-- ======================================================== -->
+    <div id="modalHistory" class="fixed inset-0 z-[999] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 p-4">
+        <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="closeHistoryModal()"></div>
+        
+        <div class="relative bg-white border-2 border-amber-100 p-5 sm:p-7 rounded-3xl shadow-2xl max-w-lg w-full transform scale-95 transition-transform duration-300 overflow-hidden text-slate-800" id="modalHistoryContent">
+            
+            <button onclick="closeHistoryModal()" class="absolute top-4 right-4 w-8 h-8 bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 rounded-full flex items-center justify-center transition-colors cursor-pointer z-20">
+                <i class="fas fa-times text-xs"></i>
+            </button>
+
+            <div class="text-center mb-4 relative z-10">
+                <span class="text-[10px] font-display font-bold text-amber-700 uppercase tracking-widest bg-amber-50 border border-amber-200 px-3.5 py-1 rounded-full">
+                    Buku Tamu Digital
+                </span>
+                <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 uppercase tracking-wide mt-2">
+                    Riwayat Pengunjung
+                </h3>
+                <p class="text-xs text-slate-500">Daftar kehadiran pengunjung portal kurikulum</p>
+                <div class="w-12 h-1 bg-amber-400 mx-auto mt-2 rounded-full"></div>
+            </div>
+
+            <!-- List Pengunjung -->
+            <div id="historyList" class="space-y-2 max-h-[55vh] overflow-y-auto px-1 custom-scrollbar">
+                <!-- Data akan di-generate via JavaScript -->
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <span>Total Hadir: <b id="totalPengunjungCount" class="text-sky-700 font-bold font-mono-code">0</b></span>
+                <button onclick="closeHistoryModal()" class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold cursor-pointer transition-colors">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- MODAL POP UP: TIM KURIKULUM                              -->
     <script>
         const STORAGE_KEY_VISITORS = 'slbn2_kurikulum_visitors';
         const STORAGE_KEY_CURRENT_USER = 'slbn2_current_visitor';
@@ -1151,8 +1108,678 @@
             }
         }
 
+        // ========================================================
+        // LOGIKA PENILAIAN OTOMATIS: KUIS DATABASE CODING
+        // KHUSUS MURID TUNARUNGU (5 KELOMPOK TOPIK x 5 SOAL = 25 SOAL)
+        // ========================================================
+        const allQuizDatabaseData = [
+            // --- TOPIK 1: PERINTAH SELECT & MENAMPILKAN DATA ---
+            {
+                id: 1,
+                topikId: "select",
+                topikLabel: "Topik 1: SELECT",
+                pertanyaan: "Perintah SQL untuk mengambil atau menampilkan data dari tabel adalah ...",
+                kunci: ["select"],
+                kunciDisplay: "SELECT",
+                penjelasan: "Perintah SELECT digunakan untuk melihat dan menampilkan data dari tabel database."
+            },
+            {
+                id: 2,
+                topikId: "select",
+                topikLabel: "Topik 1: SELECT",
+                pertanyaan: "Simbol tanda baca untuk menampilkan seluruh kolom sekaligus tanpa menulis nama kolom adalah tanda ...",
+                kunci: ["bintang", "*", "asterisk", "tanda bintang"],
+                kunciDisplay: "BINTANG (*)",
+                penjelasan: "Tanda bintang (*) berarti memilih semua kolom yang ada di dalam tabel."
+            },
+            {
+                id: 3,
+                topikId: "select",
+                topikLabel: "Topik 1: SELECT",
+                pertanyaan: "Kata kunci SQL untuk memberi syarat atau filter pada data yang dicari adalah ...",
+                kunci: ["where"],
+                kunciDisplay: "WHERE",
+                penjelasan: "Klausa WHERE digunakan untuk menyaring data sesuai kondisi tertentu."
+            },
+            {
+                id: 4,
+                topikId: "select",
+                topikLabel: "Topik 1: SELECT",
+                pertanyaan: "Kata kunci SQL untuk mengurutkan tampilan data dari abjad A-Z atau angka terkecil adalah ...",
+                kunci: ["order by", "orderby"],
+                kunciDisplay: "ORDER BY",
+                penjelasan: "ORDER BY digunakan untuk menyusun urutan data dari kecil ke besar atau sebaliknya."
+            },
+            {
+                id: 5,
+                topikId: "select",
+                topikLabel: "Topik 1: SELECT",
+                pertanyaan: "Kata kunci SQL untuk membatasi jumlah baris data yang ditampilkan di layar adalah ...",
+                kunci: ["limit"],
+                kunciDisplay: "LIMIT",
+                penjelasan: "LIMIT digunakan untuk menentukan batas maksimal baris data yang ingin ditampilkan."
+            },
+
+            // --- TOPIK 2: STRUKTUR TABEL (TABLE) ---
+            {
+                id: 6,
+                topikId: "tabel",
+                topikLabel: "Topik 2: TABEL",
+                pertanyaan: "Tempat penyimpanan data yang tersusun dari baris dan kolom disebut ...",
+                kunci: ["tabel", "table"],
+                kunciDisplay: "TABEL (TABLE)",
+                penjelasan: "Tabel adalah wadah data yang disusun rapi dalam bentuk baris mendatar dan kolom menurun."
+            },
+            {
+                id: 7,
+                topikId: "tabel",
+                topikLabel: "Topik 2: TABEL",
+                pertanyaan: "Bagian tabel yang mendatar dan berisi satu kumpulan data lengkap disebut ...",
+                kunci: ["baris", "row", "record"],
+                kunciDisplay: "BARIS (ROW)",
+                penjelasan: "Baris mendatar (row/record) mewakili satu data lengkap dari satu orang atau objek."
+            },
+            {
+                id: 8,
+                topikId: "tabel",
+                topikLabel: "Topik 2: TABEL",
+                pertanyaan: "Bagian tabel yang tegak lurus (menurun) dan menentukan nama jenis data disebut ...",
+                kunci: ["kolom", "column", "field"],
+                kunciDisplay: "KOLOM (COLUMN)",
+                penjelasan: "Kolom adalah bagian menurun yang berisi jenis data yang sama (misal nama, umur, alamat)."
+            },
+            {
+                id: 9,
+                topikId: "tabel",
+                topikLabel: "Topik 2: TABEL",
+                pertanyaan: "Kumpulan dari banyak tabel yang saling berhubungan di komputer disebut ...",
+                kunci: ["database", "basis data", "basisdata"],
+                kunciDisplay: "DATABASE",
+                penjelasan: "Database adalah wadah besar yang menyimpan kumpulan tabel-tabel data."
+            },
+            {
+                id: 10,
+                topikId: "tabel",
+                topikLabel: "Topik 2: TABEL",
+                pertanyaan: "Perintah SQL untuk membuat wadah tabel baru di dalam database adalah ...",
+                kunci: ["create table", "createtable"],
+                kunciDisplay: "CREATE TABLE",
+                penjelasan: "CREATE TABLE adalah perintah SQL untuk menciptakan tabel baru beserta kolom-kolomnya."
+            },
+
+            // --- TOPIK 3: MENAMBAH DATA (INSERT) ---
+            {
+                id: 11,
+                topikId: "insert",
+                topikLabel: "Topik 3: INSERT",
+                pertanyaan: "Perintah SQL untuk menambah baris data baru ke dalam tabel adalah ...",
+                kunci: ["insert", "insert into"],
+                kunciDisplay: "INSERT",
+                penjelasan: "Perintah INSERT digunakan untuk memasukkan baris data baru ke dalam tabel."
+            },
+            {
+                id: 12,
+                topikId: "insert",
+                topikLabel: "Topik 3: INSERT",
+                pertanyaan: "Kata kunci wajib setelah kata INSERT yang menunjukkan nama tabel tujuan adalah ...",
+                kunci: ["into", "insert into"],
+                kunciDisplay: "INTO",
+                penjelasan: "Kata INTO diletakkan setelah INSERT untuk mengarahkan ke tabel mana data dimasukkan."
+            },
+            {
+                id: 13,
+                topikId: "insert",
+                topikLabel: "Topik 3: INSERT",
+                pertanyaan: "Kata kunci SQL sebelum menuliskan daftar isi data baru yang dimasukkan adalah ...",
+                kunci: ["values", "value"],
+                kunciDisplay: "VALUES",
+                penjelasan: "VALUES digunakan untuk memulai daftar nilai data yang akan disimpan ke tabel."
+            },
+            {
+                id: 14,
+                topikId: "insert",
+                topikLabel: "Topik 3: INSERT",
+                pertanyaan: "Tanda baca yang dipakai untuk mengapit data berupa teks/kata di SQL adalah tanda ...",
+                kunci: ["petik", "kutip", "tanda petik", "tanda kutip", "petik satu", "kutip satu"],
+                kunciDisplay: "PETIK ('...')" ,
+                penjelasan: "Data berupa teks atau kalimat di SQL harus diapit oleh tanda petik tunggal (' ')."
+            },
+            {
+                id: 15,
+                topikId: "insert",
+                topikLabel: "Topik 3: INSERT",
+                pertanyaan: "Nilai khusus dalam database yang menandakan data masih kosong atau belum diisi disebut ...",
+                kunci: ["null", "kosong"],
+                kunciDisplay: "NULL",
+                penjelasan: "NULL adalah status di database yang menandakan nilai kolom tersebut kosong."
+            },
+
+            // --- TOPIK 4: KUNCI IDENTITAS (PRIMARY KEY) ---
+            {
+                id: 16,
+                topikId: "key",
+                topikLabel: "Topik 4: PRIMARY KEY",
+                pertanyaan: "Kolom khusus yang nilainya unik dan tidak boleh sama untuk membedakan tiap baris disebut ...",
+                kunci: ["primary key", "kunci utama", "primarykey"],
+                kunciDisplay: "PRIMARY KEY",
+                penjelasan: "Primary Key adalah tanda pengenal unik tiap data agar tidak ada data kembar atau tertukar."
+            },
+            {
+                id: 17,
+                topikId: "key",
+                topikLabel: "Topik 4: PRIMARY KEY",
+                pertanyaan: "Nilai pada kolom Primary Key wajib selalu terisi dan tidak boleh bernilai ...",
+                kunci: ["null", "kosong"],
+                kunciDisplay: "NULL",
+                penjelasan: "Primary Key tidak boleh bernilai NULL karena identitas data harus selalu ada dan pasti."
+            },
+            {
+                id: 18,
+                topikId: "key",
+                topikLabel: "Topik 4: PRIMARY KEY",
+                pertanyaan: "Kunci pada sebuah tabel yang menghubungkan ke Primary Key di tabel lain disebut ...",
+                kunci: ["foreign key", "kunci tamu", "foreignkey"],
+                kunciDisplay: "FOREIGN KEY",
+                penjelasan: "Foreign Key adalah penghubung antar tabel agar data saling berkaitan secara rapi."
+            },
+            {
+                id: 19,
+                topikId: "key",
+                topikLabel: "Topik 4: PRIMARY KEY",
+                pertanyaan: "Fitur SQL agar angka nomor ID bertambah satu otomatis setiap ada data baru disebut ...",
+                kunci: ["auto_increment", "auto increment", "autoincrement"],
+                kunciDisplay: "AUTO_INCREMENT",
+                penjelasan: "AUTO_INCREMENT membuat angka urut nomor ID dibuat otomatis oleh sistem tanpa diketik manual."
+            },
+            {
+                id: 20,
+                topikId: "key",
+                topikLabel: "Topik 4: PRIMARY KEY",
+                pertanyaan: "Sifat nilai data Primary Key yang tidak boleh ada kembaran sama sekali disebut ...",
+                kunci: ["unik", "unique"],
+                kunciDisplay: "UNIK (UNIQUE)",
+                penjelasan: "Unik artinya hanya ada satu dan tidak boleh ada nilai yang sama di baris lainnya."
+            },
+
+            // --- TOPIK 5: MENGUBAH & MENGHAPUS (UPDATE & DELETE) ---
+            {
+                id: 21,
+                topikId: "update",
+                topikLabel: "Topik 5: UPDATE & DELETE",
+                pertanyaan: "Perintah SQL untuk mengubah atau memperbaiki data yang sudah ada di tabel adalah ...",
+                kunci: ["update"],
+                kunciDisplay: "UPDATE",
+                penjelasan: "Perintah UPDATE digunakan untuk mengganti atau memperbarui data lama menjadi data baru."
+            },
+            {
+                id: 22,
+                topikId: "update",
+                topikLabel: "Topik 5: UPDATE & DELETE",
+                pertanyaan: "Kata kunci pasangan UPDATE yang dipakai untuk menentukan nilai baru kolom adalah ...",
+                kunci: ["set"],
+                kunciDisplay: "SET",
+                penjelasan: "Kata SET digunakan bersama UPDATE untuk menetapkan nilai baru pada kolom tertentu."
+            },
+            {
+                id: 23,
+                topikId: "update",
+                topikLabel: "Topik 5: UPDATE & DELETE",
+                pertanyaan: "Klausa wajib pada perintah UPDATE agar tidak semua baris data ikut berubah adalah ...",
+                kunci: ["where"],
+                kunciDisplay: "WHERE",
+                penjelasan: "Klausa WHERE wajib ditulis agar perubahan data hanya terjadi pada baris yang dituju."
+            },
+            {
+                id: 24,
+                topikId: "update",
+                topikLabel: "Topik 5: UPDATE & DELETE",
+                pertanyaan: "Perintah SQL untuk menghapus satu atau beberapa baris data dari tabel adalah ...",
+                kunci: ["delete", "delete from"],
+                kunciDisplay: "DELETE",
+                penjelasan: "Perintah DELETE digunakan untuk membuang baris data yang sudah tidak diperlukan."
+            },
+            {
+                id: 25,
+                topikId: "update",
+                topikLabel: "Topik 5: UPDATE & DELETE",
+                pertanyaan: "Perintah SQL untuk menghapus seluruh tabel beserta isinya sekaligus secara permanen adalah ...",
+                kunci: ["drop table", "drop", "droptable"],
+                kunciDisplay: "DROP TABLE",
+                penjelasan: "DROP TABLE adalah perintah untuk menghapus seluruh tabel dan semua datanya secara permanen."
+            }
+        ];
+
+        let selectedCategory = 'all';
+        let activeQuizList = allQuizDatabaseData;
+        let currentQuizIndex = 0;
+        let correctCount = 0;
+        let quizHistory = [];
+        let isQuestionAnswered = false;
+
+        function scrollToQuizSection() {
+            const el = document.getElementById('sectionKuisDatabase');
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+                el.classList.add('ring-4', 'ring-emerald-400');
+                setTimeout(() => el.classList.remove('ring-4', 'ring-emerald-400'), 2000);
+            }
+        }
+
+        function toggleAllQuestionsList() {
+            const drawer = document.getElementById('bankSoalDrawer');
+            const btnText = document.getElementById('textToggleBankSoal');
+            if (!drawer) return;
+            if (drawer.classList.contains('hidden')) {
+                drawer.classList.remove('hidden');
+                if (btnText) btnText.innerText = 'Tutup Bank Soal';
+                renderBankSoalList();
+                drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } else {
+                drawer.classList.add('hidden');
+                if (btnText) btnText.innerText = 'Lihat Bank 25 Soal';
+            }
+        }
+
+        function renderBankSoalList() {
+            const container = document.getElementById('bankSoalFullList');
+            if (!container) return;
+            container.innerHTML = '';
+
+            allQuizDatabaseData.forEach((q, index) => {
+                const item = document.createElement('div');
+                item.className = 'p-3.5 bg-white border border-slate-200 rounded-2xl shadow-2xs hover:border-emerald-300 transition-colors space-y-1.5';
+                item.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono-code">
+                            ${q.topikLabel} &bull; #${index + 1}
+                        </span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-mono-code">
+                            Kunci: <b class="text-emerald-700">${q.kunciDisplay}</b>
+                        </span>
+                    </div>
+                    <p class="text-xs font-bold text-slate-800 leading-snug">${q.pertanyaan}</p>
+                    <p class="text-[11px] text-slate-500 italic bg-slate-50 p-2 rounded-xl border border-slate-100">${q.penjelasan}</p>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function selectQuizCategory(catId) {
+            selectedCategory = catId;
+
+            // Update Tab UI styles
+            document.querySelectorAll('.quiz-cat-btn').forEach(btn => {
+                btn.className = 'quiz-cat-btn px-4 py-2 rounded-2xl font-bold border transition-all text-xs whitespace-nowrap bg-white text-slate-700 border-slate-200 hover:border-emerald-300 cursor-pointer';
+            });
+            const activeBtn = document.getElementById(`tabCat-${catId}`);
+            if (activeBtn) {
+                activeBtn.className = 'quiz-cat-btn px-4 py-2 rounded-2xl font-bold border transition-all text-xs whitespace-nowrap bg-emerald-600 text-white border-emerald-600 shadow-sm cursor-pointer';
+            }
+
+            // Filter questions
+            if (catId === 'all') {
+                activeQuizList = allQuizDatabaseData;
+                const labelEl = document.getElementById('labelActiveTopicCount');
+                if (labelEl) labelEl.innerText = 'Menampilkan 25 Soal Lengkap';
+            } else {
+                activeQuizList = allQuizDatabaseData.filter(q => q.topikId === catId);
+                const labelEl = document.getElementById('labelActiveTopicCount');
+                if (labelEl) labelEl.innerText = `Menampilkan ${activeQuizList.length} Soal Topik ${catId.toUpperCase()}`;
+            }
+
+            restartQuiz();
+        }
+
+        function restartQuiz() {
+            currentQuizIndex = 0;
+            correctCount = 0;
+            quizHistory = [];
+            isQuestionAnswered = false;
+
+            const activeSection = document.getElementById('quizForm');
+            const resultSection = document.getElementById('quizResultSection');
+            if (activeSection) activeSection.classList.remove('hidden');
+            if (resultSection) resultSection.classList.add('hidden');
+            
+            const scoreEl = document.getElementById('quizCurrentScore');
+            if (scoreEl) scoreEl.innerText = '0';
+            
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            if (!activeQuizList || activeQuizList.length === 0) return;
+            isQuestionAnswered = false;
+            const q = activeQuizList[currentQuizIndex];
+            
+            const curNumEl = document.getElementById('quizCurrentNum');
+            const badgeNumEl = document.getElementById('quizBadgeNum');
+            const totalNumEl = document.getElementById('quizTotalNum');
+            const qTextEl = document.getElementById('quizQuestionText');
+            const topicTagEl = document.getElementById('quizTopicTag');
+
+            if (curNumEl) curNumEl.innerText = currentQuizIndex + 1;
+            if (badgeNumEl) badgeNumEl.innerText = currentQuizIndex + 1;
+            if (totalNumEl) totalNumEl.innerText = activeQuizList.length;
+            if (qTextEl) qTextEl.innerText = q.pertanyaan;
+            if (topicTagEl) topicTagEl.innerText = q.topikLabel;
+            
+            // Progress bar
+            const percent = ((currentQuizIndex + 1) / activeQuizList.length) * 100;
+            const barEl = document.getElementById('quizProgressBar');
+            if (barEl) barEl.style.width = `${percent}%`;
+
+            // Reset input & buttons
+            const inputEl = document.getElementById('quizAnswerInput');
+            if (inputEl) {
+                inputEl.value = '';
+                inputEl.disabled = false;
+            }
+
+            const formEl = document.getElementById('quizForm');
+            const actionBtnEl = document.getElementById('quizActionButtons');
+            const feedbackBox = document.getElementById('quizFeedbackBox');
+
+            if (formEl) formEl.style.display = 'block';
+            if (actionBtnEl) actionBtnEl.style.display = 'block';
+            if (feedbackBox) feedbackBox.classList.add('hidden');
+
+            const btnNext = document.getElementById('btnNextText');
+            if (btnNext) {
+                if (currentQuizIndex === activeQuizList.length - 1) {
+                    btnNext.innerText = "Lihat Nilai Akhir";
+                } else {
+                    btnNext.innerText = "Soal Berikutnya";
+                }
+            }
+        }
+
+        // FUNGSI UTAMA: PENILAIAN OTOMATIS (AUTO-GRADING ALGORITHM)
+        function normalizeAnswer(text) {
+            if (!text) return "";
+            return text
+                .toLowerCase()
+                .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"']/g, "")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function handleQuizSubmit(e) {
+            e.preventDefault();
+            if (isQuestionAnswered) return;
+
+            const inputEl = document.getElementById('quizAnswerInput');
+            const rawAnswer = inputEl ? inputEl.value : '';
+            const cleaned = normalizeAnswer(rawAnswer);
+
+            if (!cleaned) {
+                alert('Silahkan ketik jawaban terlebih dahulu.');
+                return;
+            }
+
+            isQuestionAnswered = true;
+            if (inputEl) inputEl.disabled = true;
+            
+            const actionBtnEl = document.getElementById('quizActionButtons');
+            if (actionBtnEl) actionBtnEl.style.display = 'none';
+
+            const currentQ = activeQuizList[currentQuizIndex];
+            const isCorrect = currentQ.kunci.includes(cleaned);
+
+            if (isCorrect) correctCount++;
+
+            // Hitung live score dari skala 0-100
+            const currentLiveScore = Math.round((correctCount / activeQuizList.length) * 100);
+            const scoreEl = document.getElementById('quizCurrentScore');
+            if (scoreEl) scoreEl.innerText = currentLiveScore;
+
+            const feedbackBox = document.getElementById('quizFeedbackBox');
+            const iconWrapper = document.getElementById('feedbackIconWrapper');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const pointBadge = document.getElementById('feedbackPointBadge');
+            const feedbackExplanation = document.getElementById('feedbackExplanation');
+
+            if (feedbackBox) {
+                feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
+
+                const poinPerSoal = Math.round(100 / activeQuizList.length);
+
+                if (isCorrect) {
+                    feedbackBox.classList.add('bg-emerald-50', 'border-emerald-300');
+                    if (iconWrapper) {
+                        iconWrapper.className = 'w-10 h-10 rounded-2xl flex items-center justify-center text-white shrink-0 mt-0.5 bg-emerald-500 shadow-xs';
+                        iconWrapper.innerHTML = '<i class="fas fa-check text-lg"></i>';
+                    }
+                    if (feedbackTitle) {
+                        feedbackTitle.className = 'font-display font-bold text-sm sm:text-base uppercase tracking-wide text-emerald-800';
+                        feedbackTitle.innerText = `Jawaban Tepat! (+${poinPerSoal} Poin)`;
+                    }
+                    if (pointBadge) {
+                        pointBadge.className = 'text-[11px] font-bold px-3 py-1 rounded-full uppercase bg-emerald-100 text-emerald-800 border border-emerald-200';
+                        pointBadge.innerText = 'Benar';
+                    }
+                    if (feedbackExplanation) {
+                        feedbackExplanation.innerHTML = `<b>Hebat!</b> ${currentQ.penjelasan}`;
+                    }
+
+                    triggerConfettiReward();
+                } else {
+                    feedbackBox.classList.add('bg-rose-50', 'border-rose-300');
+                    if (iconWrapper) {
+                        iconWrapper.className = 'w-10 h-10 rounded-2xl flex items-center justify-center text-white shrink-0 mt-0.5 bg-rose-500 shadow-xs';
+                        iconWrapper.innerHTML = '<i class="fas fa-times text-lg"></i>';
+                    }
+                    if (feedbackTitle) {
+                        feedbackTitle.className = 'font-display font-bold text-sm sm:text-base uppercase tracking-wide text-rose-800';
+                        feedbackTitle.innerText = 'Belum Tepat (0 Poin)';
+                    }
+                    if (pointBadge) {
+                        pointBadge.className = 'text-[11px] font-bold px-3 py-1 rounded-full uppercase bg-rose-100 text-rose-800 border border-rose-200';
+                        pointBadge.innerText = 'Perlu Belajar';
+                    }
+                    if (feedbackExplanation) {
+                        feedbackExplanation.innerHTML = `Jawaban yang tepat adalah: <b class="text-rose-700 bg-white px-2 py-0.5 rounded border border-rose-200 font-mono-code">${currentQ.kunciDisplay}</b>.<br><span class="text-slate-600 mt-1 block">${currentQ.penjelasan}</span>`;
+                    }
+                }
+            }
+
+            quizHistory.push({
+                soal: currentQ.pertanyaan,
+                topik: currentQ.topikLabel,
+                jawabanSiswa: rawAnswer,
+                kunci: currentQ.kunciDisplay,
+                isCorrect: isCorrect
+            });
+        }
+
+        function goToNextQuizQuestion() {
+            if (currentQuizIndex < activeQuizList.length - 1) {
+                currentQuizIndex++;
+                renderQuizQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            const formEl = document.getElementById('quizForm');
+            const feedbackBox = document.getElementById('quizFeedbackBox');
+            const resultSection = document.getElementById('quizResultSection');
+            
+            if (formEl) formEl.style.display = 'none';
+            if (feedbackBox) feedbackBox.classList.add('hidden');
+            if (resultSection) resultSection.classList.remove('hidden');
+
+            const finalCalculatedScore = Math.round((correctCount / activeQuizList.length) * 100);
+            const scoreTextEl = document.getElementById('finalScoreText');
+            if (scoreTextEl) scoreTextEl.innerText = finalCalculatedScore;
+
+            const msgEl = document.getElementById('finalScoreMessage');
+            if (msgEl) {
+                if (finalCalculatedScore === 100) {
+                    msgEl.innerText = `Luar biasa sempurna (100)! Kamu menjawab benar semua ${activeQuizList.length} soal dengan sangat tepat.`;
+                    triggerConfettiReward();
+                } else if (finalCalculatedScore >= 60) {
+                    msgEl.innerText = `Bagus sekali! Kamu menjawab benar ${correctCount} dari ${activeQuizList.length} soal (${finalCalculatedScore} poin). Terus tingkatkan!`;
+                    triggerConfettiReward();
+                } else {
+                    msgEl.innerText = `Tetap semangat! Kamu berhasil menjawab ${correctCount} dari ${activeQuizList.length} soal. Coba ulangi kuis untuk menghafal kembali konsepnya.`;
+                }
+            }
+
+            // Summary list
+            const summaryContainer = document.getElementById('quizSummaryList');
+            if (summaryContainer) {
+                summaryContainer.innerHTML = '';
+                quizHistory.forEach((item, idx) => {
+                    const el = document.createElement('div');
+                    el.className = `p-3.5 rounded-2xl border text-xs flex items-start gap-3 ${item.isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'}`;
+                    el.innerHTML = `
+                        <div class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-xs text-white ${item.isCorrect ? 'bg-emerald-500' : 'bg-rose-500'}">
+                            ${item.isCorrect ? '<i class="fas fa-check"></i>' : '<i class="fas fa-times"></i>'}
+                        </div>
+                        <div class="flex-1 space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[9px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700">${item.topik}</span>
+                                <span class="font-bold text-slate-900">Soal #${idx + 1}</span>
+                            </div>
+                            <p class="text-slate-800 font-medium">${item.soal}</p>
+                            <p class="text-[11px] text-slate-600">
+                                Jawaban kamu: <b class="${item.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${item.jawabanSiswa || '-'}</b> 
+                                ${!item.isCorrect ? `&bull; Kunci Resmi: <b class="text-slate-900 font-mono-code">${item.kunci}</b>` : ''}
+                            </p>
+                        </div>
+                    `;
+                    summaryContainer.appendChild(el);
+                });
+            }
+        }
+
+        let heroSlideIdx = 0;
+        function setHeroSlide(idx) {
+            const slides = document.querySelectorAll('#heroSlideshow .hero-slide');
+            const dots = document.querySelectorAll('#heroSlideshow .hero-dot');
+            const titleEl = document.getElementById('heroSlideTitle');
+            if (!slides.length) return;
+            heroSlideIdx = (idx + slides.length) % slides.length;
+            slides.forEach((s, i) => {
+                s.classList.toggle('opacity-100', i === heroSlideIdx);
+                s.classList.toggle('opacity-0', i !== heroSlideIdx);
+            });
+            dots.forEach((d, i) => {
+                d.classList.toggle('bg-[#164479]', i === heroSlideIdx);
+                d.classList.toggle('w-4', i === heroSlideIdx);
+                d.classList.toggle('bg-slate-300', i !== heroSlideIdx);
+                d.classList.toggle('w-2', i !== heroSlideIdx);
+            });
+            if (titleEl && slides[heroSlideIdx].dataset.title) {
+                titleEl.textContent = slides[heroSlideIdx].dataset.title;
+            }
+        }
+        setInterval(() => setHeroSlide(heroSlideIdx + 1), 4000);
+
+        function filterCatalogCards(query) {
+            const q = (query || '').trim().toLowerCase();
+            const cards = document.querySelectorAll('#katalog .joy-card');
+            cards.forEach(card => {
+                const text = (card.textContent || '').toLowerCase();
+                card.style.display = (!q || text.includes(q)) ? '' : 'none';
+            });
+        }
+
+        // ==========================================
+        // NAVIGASI HALAMAN (SPA TAB SWITCHING)
+        // ==========================================
+        function switchPage(page) {
+            const pages = ['beranda', 'tim-kurikulum', 'buku-tamu'];
+            const target = pages.includes(page) ? page : 'beranda';
+
+            pages.forEach(p => {
+                const el = document.getElementById(`page-${p}`);
+                if (el) el.classList.toggle('hidden', p !== target);
+            });
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                const isActive = btn.dataset.nav === target;
+                btn.classList.toggle('bg-[#f5b932]', isActive);
+                btn.classList.toggle('text-[#0f3562]', isActive);
+                btn.classList.toggle('font-bold', isActive);
+                btn.classList.toggle('hover:bg-white/10', !isActive);
+                btn.classList.toggle('text-white/95', !isActive);
+                btn.classList.toggle('hover:text-white', !isActive);
+            });
+
+            if (target === 'buku-tamu') renderGuests();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // BUKU TAMU DIGITAL
+        // ==========================================
+        const DEFAULT_GUESTS = [
+            { name: 'Nunuk Suryani', role: 'Dirjen GTK Kemendikdasmen', time: '14/11/2026, 10:15' },
+            { name: 'Prabowo Subianto', role: 'Presiden RI', time: '22/10/2026, 09:40' },
+            { name: 'Ganjar Pranowo', role: 'Tokoh Nasional', time: '18/07/2026, 13:20' },
+            { name: 'Ahmad Lutfi', role: 'Gubernur Jawa Tengah', time: '09/06/2026, 11:05' },
+            { name: 'Jokowidodo', role: 'Tokoh Nasional', time: '25/03/2026, 08:50' },
+            { name: 'Mohammad Trihatmodjo, S.Pd', role: 'Tim Kurikulum SLBN 2', time: '27/11/2026, 08:30' },
+            { name: 'Hening Pradiarti, S.Pd', role: 'Guru SLBN 2 Pemalang', time: '27/11/2026, 08:45' }
+        ];
+
+        function loadGuests() {
+            try {
+                const raw = localStorage.getItem('slbn2_visitor_history');
+                const parsed = raw ? JSON.parse(raw) : null;
+                return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_GUESTS;
+            } catch {
+                return DEFAULT_GUESTS;
+            }
+        }
+
+        function renderGuests() {
+            const list = loadGuests();
+            const badge = document.getElementById('totalCountBadge');
+            const container = document.getElementById('guestList');
+            if (!badge || !container) return;
+
+            badge.textContent = `${list.length} Pengunjung`;
+            container.innerHTML = list.map(g => {
+                const initial = (g.name || 'P').trim().charAt(0).toUpperCase();
+                return `
+                    <div class="flex items-center justify-between gap-3 p-4 rounded-2xl border border-slate-200 bg-white hover:border-sky-300 transition-colors">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-[#1d63b8] text-white font-bold flex items-center justify-center shrink-0">${initial}</div>
+                            <div class="min-w-0">
+                                <p class="font-bold text-sm text-slate-900 truncate">${g.name}</p>
+                                <p class="text-xs text-slate-500 truncate">${g.role || 'Pengunjung'}</p>
+                            </div>
+                        </div>
+                        <span class="text-[11px] font-mono-code text-sky-700 bg-sky-50 border border-sky-200 px-3 py-1 rounded-lg shrink-0">${g.time || '-'}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        const guestbookForm = document.getElementById('guestbookForm');
+        if (guestbookForm) {
+            guestbookForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('gbName').value.trim();
+                const role = document.getElementById('gbRole').value.trim();
+                if (!name) return;
+                const now = new Date();
+                const time = now.toLocaleDateString('id-ID') + ', ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                const list = loadGuests();
+                list.unshift({ name, role: role || 'Pengunjung', time });
+                localStorage.setItem('slbn2_visitor_history', JSON.stringify(list));
+                e.target.reset();
+                renderGuests();
+            });
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
-            checkAttendance();
+            if (typeof checkAttendance === 'function') checkAttendance();
+            renderGuests();
         });
     </script>
 </body>
